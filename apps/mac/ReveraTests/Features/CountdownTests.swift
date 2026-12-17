@@ -14,6 +14,17 @@ struct CountdownTests {
         #expect(countdown.progress(at: start + 500) == 1)
     }
 
+    @Test func clockAnchorTicksJustAfterEachWholeSecond() {
+        var countdown = Countdown(duration: 100, startingAt: start + 0.37)
+        countdown.extend(by: 60)
+        let anchor = countdown.clockAnchor
+        #expect(abs(anchor.timeIntervalSince(start + 0.37)) < 0.01)
+        for second in [0.0, 1, 59, 159] {
+            #expect(countdown.remaining(at: anchor + second).clockLabel == (160 - second).clockLabel)
+            #expect(countdown.remaining(at: anchor + second - 0.002).clockLabel == (161 - second).clockLabel)
+        }
+    }
+
     @Test func pausedTimeDoesNotCount() {
         var countdown = Countdown(duration: 100, startingAt: start)
         countdown.togglePause(at: start + 30)

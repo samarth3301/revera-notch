@@ -16,6 +16,11 @@ struct Countdown: Equatable {
         pausedRemaining ?? max(0, endsAt?.timeIntervalSince(now) ?? 0)
     }
 
+    /// Just after a moment the whole seconds left change, so a once-a-second clock from here is never late.
+    var clockAnchor: Date {
+        (endsAt ?? .distantPast).addingTimeInterval(0.001 - duration)
+    }
+
     func progress(at now: Date) -> Double {
         duration > 0 ? 1 - remaining(at: now) / duration : 1
     }

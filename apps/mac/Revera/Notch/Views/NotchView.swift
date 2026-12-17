@@ -88,7 +88,9 @@ struct NotchView: View {
                     .animation(.snappy(duration: 0.15), value: level)
             }
         case .timer:
-            liveGauge(shape: shape, tint: tint) { timer.countdown?.progress(at: $0) ?? 0 }
+            if let countdown = timer.countdown {
+                liveGauge(shape: shape, tint: tint, from: countdown.clockAnchor, level: countdown.progress)
+            }
         case .media:
             if let item = nowPlaying.item, item.duration > 0 {
                 liveGauge(shape: shape, tint: tint, level: item.progress)
@@ -96,8 +98,10 @@ struct NotchView: View {
         }
     }
 
-    private func liveGauge(shape: NotchShape, tint: Color, level: @escaping (Date) -> Double) -> some View {
-        TimelineView(.periodic(from: .now, by: 1)) { context in
+    private func liveGauge(
+        shape: NotchShape, tint: Color, from start: Date = .now, level: @escaping (Date) -> Double
+    ) -> some View {
+        TimelineView(.periodic(from: start, by: 1)) { context in
             staticGauge(shape: shape, tint: tint, level: level(context.date))
         }
     }

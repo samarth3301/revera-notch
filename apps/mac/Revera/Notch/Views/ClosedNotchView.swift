@@ -61,7 +61,7 @@ struct ClosedNotchView: View {
             mediaIndicator
         case .timer:
             if let countdown = timer.countdown {
-                TimelineView(.periodic(from: .now, by: 0.5)) { context in
+                TimelineView(.periodic(from: countdown.clockAnchor, by: 1)) { context in
                     numeral(countdown.remaining(at: context.date).clockLabel)
                 }
             }
