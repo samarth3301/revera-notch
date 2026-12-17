@@ -1,10 +1,10 @@
 "use client";
 
-import { useNotch } from "@/features/notch/state/NotchProvider";
+import { useNotchActions } from "@/features/notch/state/NotchProvider";
 import { Scene } from "./Scene";
 
 export function TimerScene() {
-  const { startTimer } = useNotch();
+  const { startTimer } = useNotchActions();
   return (
     <Scene scene="timer" className="right">
       <div className="copy">

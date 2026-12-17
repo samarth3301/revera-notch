@@ -2,11 +2,11 @@
 
 import { type CSSProperties, useState } from "react";
 import { Icon } from "@/components/Icon";
-import { useNotch } from "@/features/notch/state/NotchProvider";
+import { useNotchActions } from "@/features/notch/state/NotchProvider";
 import { Scene } from "./Scene";
 
 export function VolumeScene() {
-  const { dispatch } = useNotch();
+  const { dispatch } = useNotchActions();
   const [volume, setVolume] = useState(62);
 
   const changeVolume = (percent: number) => {

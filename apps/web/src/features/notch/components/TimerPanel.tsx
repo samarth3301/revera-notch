@@ -1,4 +1,4 @@
-import { useNotch } from "@/features/notch/state/NotchProvider";
+import { useNotchActions } from "@/features/notch/state/NotchProvider";
 import type { NotchState } from "@/features/notch/state/notch-state";
 import { Panel } from "./Panel";
 
@@ -11,7 +11,7 @@ type TimerPanelProps = {
 };
 
 export function TimerPanel({ isActive, countdown }: TimerPanelProps) {
-  const { dispatch, clocks, startTimer } = useNotch();
+  const { dispatch, clocks, startTimer } = useNotchActions();
 
   const extend = () => {
     clocks.current.timerDuration += EXTENSION_SECONDS;

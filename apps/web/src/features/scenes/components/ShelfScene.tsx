@@ -1,7 +1,10 @@
 "use client";
 
 import { type PointerEvent, useRef, useState } from "react";
-import { useNotch } from "@/features/notch/state/NotchProvider";
+import {
+  useNotchActions,
+  useNotchState,
+} from "@/features/notch/state/NotchProvider";
 import { DEMO_FILES, type DemoFile } from "@/features/scenes/demo-data";
 import { Scene } from "./Scene";
 
@@ -9,7 +12,7 @@ const DRAG_THRESHOLD = 5;
 const DROP_MARGIN = 40;
 
 export function ShelfScene() {
-  const { state } = useNotch();
+  const { shelf } = useNotchState();
   return (
     <Scene scene="shelf" className="right">
       <div className="copy">
@@ -24,7 +27,7 @@ export function ShelfScene() {
             <li key={file.name}>
               <DraggableFile
                 file={file}
-                isShelved={state.shelf.some(({ name }) => name === file.name)}
+                isShelved={shelf.some(({ name }) => name === file.name)}
               />
             </li>
           ))}
@@ -37,7 +40,7 @@ export function ShelfScene() {
 type DraggableFileProps = { file: DemoFile; isShelved: boolean };
 
 function DraggableFile({ file, isShelved }: DraggableFileProps) {
-  const { dispatch, notchRef } = useNotch();
+  const { dispatch, notchRef } = useNotchActions();
   const [offset, setOffset] = useState<{ x: number; y: number } | null>(null);
   const start = useRef<{ x: number; y: number } | null>(null);
   const wasDragged = useRef(false);

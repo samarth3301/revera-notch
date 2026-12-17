@@ -84,6 +84,7 @@ export function notchReducer(
     case "leave":
       return followScene({ ...state, isHovered: false });
     case "open":
+      if (state.isOpen && (action.tab ?? state.tab) === state.tab) return state;
       return { ...state, isOpen: true, tab: action.tab ?? state.tab };
     case "close":
       return { ...state, isOpen: false };
@@ -103,10 +104,12 @@ export function notchReducer(
     case "finishTimer":
       return { ...state, countdown: null, announcement: "Time's up" };
     case "showVolume":
+      if (state.volume === action.percent) return state;
       return { ...state, volume: action.percent };
     case "hideVolume":
       return { ...state, volume: null };
     case "dragFile":
+      if (state.isDraggingFile === action.isDragging) return state;
       return { ...state, isDraggingFile: action.isDragging };
     case "shelve":
       return {

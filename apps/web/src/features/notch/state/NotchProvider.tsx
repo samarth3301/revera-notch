@@ -26,15 +26,15 @@ export type NotchClocks = {
   timerRemaining: number;
 };
 
-type NotchContextValue = {
-  state: NotchState;
+type NotchActions = {
   dispatch: Dispatch<NotchAction>;
   clocks: RefObject<NotchClocks>;
   notchRef: RefObject<HTMLElement | null>;
   startTimer: (minutes: number) => void;
 };
 
-const NotchContext = createContext<NotchContextValue | null>(null);
+const NotchStateContext = createContext<NotchState | null>(null);
+const NotchActionsContext = createContext<NotchActions | null>(null);
 
 const VOLUME_VISIBLE_MS = 1800;
 
@@ -56,9 +56,8 @@ export function NotchProvider({ children }: { children: ReactNode }) {
     return () => clearTimeout(timeout);
   }, [state.volume]);
 
-  const value = useMemo(
+  const actions = useMemo(
     () => ({
-      state,
       dispatch,
       clocks,
       notchRef,
@@ -68,14 +67,28 @@ export function NotchProvider({ children }: { children: ReactNode }) {
         dispatch({ type: "startTimer" });
       },
     }),
-    [state],
+    [],
   );
 
-  return <NotchContext value={value}>{children}</NotchContext>;
+  return (
+    <NotchActionsContext value={actions}>
+      <NotchStateContext value={state}>{children}</NotchStateContext>
+    </NotchActionsContext>
+  );
+}
+
+export function useNotchActions() {
+  const value = useContext(NotchActionsContext);
+  if (!value) throw new Error("useNotchActions needs a NotchProvider above it");
+  return value;
+}
+
+export function useNotchState() {
+  const value = useContext(NotchStateContext);
+  if (!value) throw new Error("useNotchState needs a NotchProvider above it");
+  return value;
 }
 
 export function useNotch() {
-  const value = useContext(NotchContext);
-  if (!value) throw new Error("useNotch needs a NotchProvider above it");
-  return value;
+  return { ...useNotchActions(), state: useNotchState() };
 }

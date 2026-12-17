@@ -1,7 +1,7 @@
 "use client";
 
 import { type ReactNode, useEffect, useRef } from "react";
-import { useNotch } from "@/features/notch/state/NotchProvider";
+import { useNotchActions } from "@/features/notch/state/NotchProvider";
 import type { SceneId } from "@/features/scenes/scenes";
 
 type SceneProps = {
@@ -14,7 +14,7 @@ type SceneProps = {
 /** A full-height section that sets the time of day while it crosses the middle of the screen. */
 export function Scene({ scene, id, className = "", children }: SceneProps) {
   const ref = useRef<HTMLElement>(null);
-  const { dispatch } = useNotch();
+  const { dispatch } = useNotchActions();
 
   useEffect(() => {
     if (!ref.current) return;
