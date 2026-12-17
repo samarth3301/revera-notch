@@ -3,6 +3,7 @@ import type { Shape } from "./shape";
 const OPENING = { stiffness: 260, damping: 25 };
 const CLOSING = { stiffness: 340, damping: 34 };
 const MAX_STEP = 0.004;
+const SETTLED = 0.0005;
 
 /** A damped spring that carries its speed over when the target changes midway. */
 export class ShapeSpring {
@@ -28,12 +29,21 @@ export class ShapeSpring {
         next[key] += this.velocity[key] * step;
       }
     }
+    const isSettled = (Object.keys(next) as (keyof Shape)[]).every(
+      (key) =>
+        Math.abs(target[key] - next[key]) < SETTLED &&
+        Math.abs(this.velocity[key]) < SETTLED * 10,
+    );
+    if (isSettled) return this.jumpTo(target);
     this.current = next;
     return next;
   }
 
   jumpTo(target: Shape): Shape {
     this.current = target;
+    for (const key of Object.keys(this.velocity) as (keyof Shape)[]) {
+      this.velocity[key] = 0;
+    }
     return target;
   }
 }

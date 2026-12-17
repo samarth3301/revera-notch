@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import {
   type NotchClocks,
   useNotch,
@@ -33,11 +33,6 @@ function gaugeLevel(
   return pageProgress;
 }
 
-function readPageProgress() {
-  const range = document.documentElement.scrollHeight - window.innerHeight;
-  return range > 0 ? clamp(window.scrollY / range, 0, 1) : 0;
-}
-
 function findElements(root: HTMLElement) {
   const find = <T extends Element>(selector: string) => {
     const element = root.querySelector<T>(selector);
@@ -47,7 +42,6 @@ function findElements(root: HTMLElement) {
   return {
     body: find<HTMLElement>(".notch-body"),
     art: find<HTMLElement>(".art"),
-    closedSlot: find<HTMLElement>('[data-slot="closed"]'),
     openSlot: find<HTMLElement>('[data-slot="open"]'),
     track: find<SVGPathElement>(".edge-track"),
     fill: find<SVGPathElement>(".edge-fill"),
@@ -63,9 +57,11 @@ function findElements(root: HTMLElement) {
 export function useNotchMotion() {
   const { state, dispatch, clocks, notchRef } = useNotch();
   const latest = useRef(state);
+  const wake = useRef(() => {});
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     latest.current = state;
+    wake.current();
   }, [state]);
 
   useEffect(() => {
@@ -76,21 +72,72 @@ export function useNotchMotion() {
     const spring = new ShapeSpring();
     let openWidth = latest.current.appearance.openWidth;
     let shownLevel = 0;
+    let scrollRange = 0;
+    let openSlot = { x: 0, y: 0, size: 0 };
+    let isAwake = true;
+    let drawn = "";
+    let drawnState: NotchState | null = null;
     let lastTime = performance.now();
     let frame = requestAnimationFrame(onFrame);
+    let scrollTop = window.scrollY;
+    const start = () => {
+      frame ||= requestAnimationFrame(onFrame);
+    };
+    const onScroll = () => {
+      scrollTop = window.scrollY;
+      start();
+    };
+    wake.current = start;
+    window.addEventListener("scroll", onScroll, { passive: true });
+    const pageSize = new ResizeObserver(measurePage);
+    pageSize.observe(document.documentElement);
+    window.addEventListener("resize", measurePage);
+
+    function measurePage() {
+      scrollRange = document.documentElement.scrollHeight - window.innerHeight;
+      drawnState = null;
+      start();
+    }
+
+    function measureOpenSlot() {
+      const slot = elements.openSlot;
+      let x = 0;
+      let y = 0;
+      let node: HTMLElement | null = slot;
+      while (node && !node.classList.contains("open")) {
+        x += node.offsetLeft;
+        y += node.offsetTop;
+        node = node.offsetParent as HTMLElement | null;
+      }
+      openSlot = { x, y, size: slot.offsetWidth };
+    }
 
     function onFrame(time: number) {
-      const elapsed = Math.min((time - lastTime) / 1000, 0.1);
+      const sinceLast = Math.max(0, (time - lastTime) / 1000);
+      const elapsed = Math.min(sinceLast, isAwake ? 0.1 : 1 / 60);
       lastTime = time;
       const current = latest.current;
       const target = targetShape(current);
-      advanceClocks(current, elapsed);
+      advanceClocks(current, sinceLast);
       const shape = reducedMotion.matches
         ? spring.jumpTo(target)
         : spring.advance(target, elapsed, current.isOpen);
       if (current.isOpen) openWidth = target.width;
-      draw(current, shape);
-      frame = requestAnimationFrame(onFrame);
+      const key = `${shape.width} ${shape.height} ${shape.radius} ${shape.flare} ${shape.openness} ${openWidth}`;
+      if (key !== drawn || current !== drawnState) {
+        const stateChanged = current !== drawnState;
+        drawn = key;
+        drawnState = current;
+        draw(current, shape, stateChanged);
+      }
+      const isLevelSettled = drawLevel(current, shape);
+      drawCountdown(current);
+      isAwake =
+        shape !== target ||
+        !isLevelSettled ||
+        current.countdown !== null ||
+        (current.isOpen && current.tab === "home");
+      frame = isAwake ? requestAnimationFrame(onFrame) : 0;
     }
 
     function advanceClocks(current: NotchState, elapsed: number) {
@@ -105,7 +152,7 @@ export function useNotchMotion() {
       if (values.timerRemaining <= 0) dispatch({ type: "finishTimer" });
     }
 
-    function draw(current: NotchState, shape: Shape) {
+    function draw(current: NotchState, shape: Shape, stateChanged: boolean) {
       if (!root) return;
       const { flare, height } = shape;
       const width = shape.width + flare * 2;
@@ -128,62 +175,78 @@ export function useNotchMotion() {
         root.style.setProperty(name, String(value));
       }
       root.toggleAttribute("data-mounted", openness > 0.01);
+      root.toggleAttribute("data-closed-hidden", closedOpacity === 0);
       elements.body.style.clipPath = `path("${outlinePath(shape)}")`;
-
-      drawEdge(current, shape);
-      drawArtwork(current, openness, closedOpacity, openOpacity);
-      drawCountdown(current);
-    }
-
-    function drawEdge(current: NotchState, shape: Shape) {
       const path = edgePath(shape, current.appearance.edgeThickness);
       elements.track.setAttribute("d", path);
       elements.fill.setAttribute("d", path);
+      if (stateChanged) measureOpenSlot();
+      drawArtwork(current, width, shape, openness, closedOpacity, openOpacity);
+    }
 
+    let drawnLevel = "";
+    let drawnTrack = "";
+    function drawLevel(current: NotchState, shape: Shape) {
       const { seek } = elements;
-      const isSeeking = seek.matches(":active");
-      const level = gaugeLevel(current, clocks.current, readPageProgress());
+      const isSeekable = current.isOpen && current.tab === "home";
+      const isSeeking = isSeekable && seek.matches(":active");
+      const progress =
+        scrollRange > 0 ? clamp(scrollTop / scrollRange, 0, 1) : 0;
+      const level = gaugeLevel(current, clocks.current, progress);
       shownLevel =
         isSeeking || reducedMotion.matches
           ? level
           : mix(shownLevel, level, 0.22);
-      elements.level.setAttribute(
-        "width",
-        String(shape.flare + shape.width * shownLevel),
-      );
-      const { trackPosition } = clocks.current;
-      if (!isSeeking) {
-        seek.value = String((trackPosition / TRACK.duration) * 1000);
+      const levelWidth = (shape.flare + shape.width * shownLevel).toFixed(2);
+      if (levelWidth !== drawnLevel) {
+        drawnLevel = levelWidth;
+        elements.level.setAttribute("width", levelWidth);
       }
-      seek.setAttribute(
-        "aria-valuetext",
-        `${formatClock(trackPosition)} of ${formatClock(TRACK.duration)}`,
-      );
+      const isSettled = Math.abs(shownLevel - level) < 0.0002;
+      if (!isSeekable) return isSettled;
+      const { trackPosition } = clocks.current;
+      const label = formatClock(trackPosition);
+      if (!isSeeking) {
+        const value = String(
+          Math.round((trackPosition / TRACK.duration) * 1000),
+        );
+        if (seek.value !== value) seek.value = value;
+      }
+      if (label !== drawnTrack) {
+        drawnTrack = label;
+        seek.setAttribute(
+          "aria-valuetext",
+          `${label} of ${formatClock(TRACK.duration)}`,
+        );
+      }
+      return isSettled;
     }
 
     function drawArtwork(
       current: NotchState,
+      width: number,
+      shape: Shape,
       openness: number,
       closedOpacity: number,
       openOpacity: number,
     ) {
-      if (!root) return;
-      const bounds = root.getBoundingClientRect();
-      const place = (slot: HTMLElement) => {
-        const rect = slot.getBoundingClientRect();
-        if (!rect.width) return null;
-        return {
-          x: rect.left - bounds.left,
-          y: rect.top - bounds.top,
-          size: rect.width,
-        };
-      };
       const isInClosed = activityOf(current) === "media";
-      const closed = place(elements.closedSlot);
-      const open = current.tab === "home" ? place(elements.openSlot) : null;
+      const scale = 0.9 + 0.1 * openness;
+      const closed = {
+        x: shape.flare + (wingWidth(current) - 20) / 2,
+        y: 7,
+        size: 20,
+      };
+      const open =
+        current.tab === "home" && openSlot.size
+          ? {
+              x: width / 2 + (openSlot.x - openWidth / 2) * scale,
+              y: openSlot.y * scale,
+              size: openSlot.size * scale,
+            }
+          : null;
       const from = isInClosed || !open ? closed : open;
       const to = open ?? closed;
-      if (!from || !to) return;
 
       const size = mix(from.size, to.size, openness);
       const { style } = elements.art;
@@ -201,6 +264,12 @@ export function useNotchMotion() {
       }
     }
 
-    return () => cancelAnimationFrame(frame);
+    return () => {
+      wake.current = () => {};
+      cancelAnimationFrame(frame);
+      pageSize.disconnect();
+      window.removeEventListener("resize", measurePage);
+      window.removeEventListener("scroll", onScroll);
+    };
   }, [clocks, dispatch, notchRef]);
 }
