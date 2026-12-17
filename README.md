@@ -86,6 +86,7 @@ Revera/
   Support/    Small shared pieces: theme, shortcuts, URL commands.
 NowPlayingHelper/   Reads Now Playing from macOS. See below.
 ReveraTests/
+website/    The Next.js site.
 ```
 
 Data flows one way. Services are `@Observable` and read by SwiftUI views through the environment. `NotchModel` decides what the closed notch shows, `NotchLayout` turns that into a size, and both the view and the mouse handling use that same size.
@@ -105,6 +106,16 @@ Two features have no public API, so a macOS update could break them. Each is kep
 - **Brightness keys.** `DisplayBrightness.swift` calls DisplayServices.
 
 Because of these, Revera runs without the App Sandbox and can't ship on the Mac App Store.
+
+## Website
+
+The site in `website/` is a Next.js and TypeScript app. Its notch is a working copy of the real one.
+
+```sh
+cd website
+pnpm install
+pnpm dev
+```
 
 ## Privacy
 
