@@ -1,23 +1,41 @@
-# Revera
+<div align="center">
 
-Revera turns the MacBook notch into something useful. Music, calendar, files, a timer and a mirror sit one hover away, and the notch's bottom edge is a live gauge: it fills with the track position, volume, brightness, battery level or timer.
+<img src="docs/images/hero.png" alt="Revera open under the menu bar, showing the current song, playback controls and calendar" width="100%">
 
-![Revera open, showing the current track and calendar](docs/open.png)
+<br><br>
 
-Native Swift and SwiftUI, no dependencies. Works on displays without a notch too, where Revera draws one.
+**Music, meetings, files and timers in your MacBook's notch.**<br>
+The bottom edge is a gauge you can read at a glance, and drag to seek.
 
-## What it does
+![macOS 15 or later](https://img.shields.io/badge/macOS-15%2B-383180?logo=apple&logoColor=white)
+![Swift 6](https://img.shields.io/badge/Swift-6-cf6a78?logo=swift&logoColor=white)
+![No dependencies](https://img.shields.io/badge/dependencies-none-743b70)
+![MIT license](https://img.shields.io/badge/license-MIT-4c2b5e)
+
+[Install](#install) &nbsp;&nbsp; [Customize](#customize) &nbsp;&nbsp; [Script it](#script-it) &nbsp;&nbsp; [How it works](#how-it-works) &nbsp;&nbsp; [Contribute](CONTRIBUTING.md)
+
+</div>
+
+## One edge, every level
+
+Most notch apps add a bar for each thing they show. Revera has one. The notch's own bottom edge fills from left to right with whatever matters now: the song, a timer, the volume, the brightness or the battery.
+
+<img src="docs/images/states.png" alt="The closed notch showing track position, a timer and the volume, each on the same bottom edge" width="100%">
+
+## What's inside
 
 | | |
-|---|---|
-| Now playing | Artwork, controls and seeking for any app macOS lists under Now Playing. Drag the bottom edge to seek. |
-| Calendar | Upcoming events and reminders, with a Join button for Zoom, Meet, Teams, Webex, Whereby and FaceTime links. |
-| Shelf | Drag files to the notch to park them, then drag them out or send them with AirDrop. |
-| Timer | Presets, pause and extend. The countdown stays visible beside the closed notch. |
-| Mirror | A quick camera check before a call. |
-| Alerts | Volume, brightness, charging, low battery, and switching headphones or speakers. Can replace the macOS volume and brightness display. |
+|:--|:--|
+| **Now playing** | Artwork, controls and seeking for any app macOS lists under Now Playing. The color comes from the cover. |
+| **Calendar** | Upcoming events and reminders, with a Join button for Zoom, Meet, Teams, Webex, Whereby and FaceTime. |
+| **Shelf** | Drag files to the notch to park them. Drag them out later, or send them all with AirDrop. |
+| **Timer** | Start from a preset, pause it, add five minutes. The countdown stays beside the closed notch. |
+| **Mirror** | A quick look at yourself before a call. |
+| **Alerts** | Volume, brightness, charging, low battery and new headphones. Can stand in for the macOS volume and brightness display. |
 
-Open it by hovering, clicking, swiping down with two fingers, or pressing ⌃⌥N.
+Open it by pointing at it, clicking it, swiping down with two fingers, or pressing <kbd>⌃</kbd> <kbd>⌥</kbd> <kbd>N</kbd>. It works on displays without a notch too: Revera draws one.
+
+<img src="docs/images/timer.png" alt="The timer tab with a running countdown and buttons to pause, extend and stop" width="100%">
 
 ## Install
 
@@ -29,97 +47,97 @@ cd revera-notch
 make install
 ```
 
-To work on it, open `Revera.xcodeproj` and press Run. `make test` runs the tests.
+That builds the app, puts it in Applications and opens it.
 
-The app is signed for local use only. macOS ties permissions to the signature, so after a rebuild it can ask for calendar, camera or Accessibility access again. Choosing your own team under Signing & Capabilities avoids that.
+> [!NOTE]
+> The build is signed for your Mac only. macOS ties permissions to the signature, so it can ask for calendar, camera or Accessibility access again after a rebuild. Choosing your own team in Xcode, under Signing & Capabilities, avoids that.
 
 ## Customize
 
-Everything is in Settings, behind the gear in the open notch. The same values live in one file:
+<img src="docs/images/settings.png" alt="The Appearance settings, with controls for tint, accent color, background and the edge gauge" width="100%">
+
+Every setting has a control in the app and a line in one file:
 
 ```
 ~/Library/Application Support/Revera/settings.json
 ```
 
-Edit it in any editor and Revera updates when you save. Keys you leave out use their defaults:
+Edit it in any editor and the notch changes as you save. Leave a key out and it uses its default.
 
 ```json
 {
   "appearance": {
-    "accentHex": "#FF8FB1",
     "tint": "accent",
+    "accentHex": "#FF8FB1",
     "backdrop": "black",
-    "fontDesign": "rounded",
     "openWidth": 680
   },
   "layout": {
     "tabs": ["home", "shelf"],
     "homeWidgets": ["nowPlaying", "timer"]
-  },
-  "media": {
-    "controls": ["shuffle", "previous", "playPause", "next", "repeat"]
   }
 }
 ```
 
-[`AppSettings.swift`](Revera/Settings/AppSettings.swift) lists every key, its default and its options.
+[Every setting, its default and its options](docs/CUSTOMIZING.md)
 
-## Control it from scripts
+## Script it
 
-Revera answers `revera://` links, so Shortcuts, Raycast or a shell can drive it:
-
-| Link | Effect |
-|---|---|
-| `revera://open`, `revera://open/shelf` | Open the notch, optionally on `home`, `shelf` or `timer` |
-| `revera://close`, `revera://toggle` | Close or toggle it |
-| `revera://timer/25`, `revera://timer/stop` | Start a 25 minute timer if none is running, or stop it |
-| `revera://settings` | Open Settings |
-
-## How the code is laid out
-
-```
-Revera/
-  App/        Entry point. AppContext creates every service and connects them.
-  Notch/      The window, its shape, when it opens and closes, and the gauge.
-  Features/   One folder per feature: a service that holds state, and its views.
-  Settings/   AppSettings (the data), SettingsStore (the file) and the panes.
-  Support/    Small shared pieces: theme, shortcuts, URL commands.
-NowPlayingHelper/   Reads Now Playing from macOS. See below.
-ReveraTests/
-website/    The Next.js site.
-```
-
-Data flows one way. Services are `@Observable` and read by SwiftUI views through the environment. `NotchModel` decides what the closed notch shows, `NotchLayout` turns that into a size, and both the view and the mouse handling use that same size.
-
-### Common changes
-
-- **Add a setting:** add a property with a default to `AppSettings`, then a control in the matching file under `Settings/Panes`. Saving, loading and older files need no extra work.
-- **Add a tab:** add a case to `NotchTab` with its title and symbol, then return its view in `OpenNotchView.page`. The compiler points at anything you missed.
-- **Add a home widget:** the same, with `HomeWidget` and `HomeView.content`.
-- **Show an alert in the notch:** call `hud.show(HUDEvent(symbol: "bell.fill", message: "Build finished"))`.
-
-### Private macOS interfaces
-
-Two features have no public API, so a macOS update could break them. Each is kept in one place:
-
-- **Now playing.** Since macOS 15.4 the MediaRemote framework only answers Apple-signed processes. Revera starts `/usr/bin/perl`, which loads the small library in `NowPlayingHelper/`. The helper prints a line of JSON on every change and reads commands from standard input. It exits when Revera does.
-- **Brightness keys.** `DisplayBrightness.swift` calls DisplayServices.
-
-Because of these, Revera runs without the App Sandbox and can't ship on the Mac App Store.
-
-## Website
-
-The site in `website/` is a Next.js and TypeScript app. Its notch is a working copy of the real one.
+Revera answers links, so Shortcuts, Raycast or a shell script can drive it.
 
 ```sh
-cd website
-pnpm install
-pnpm dev
+open revera://timer/25      # start a 25 minute timer, if none is running
+open revera://timer/stop
+open revera://open/shelf    # home, shelf or timer
+open revera://toggle
+open revera://settings
 ```
+
+## How it works
+
+```mermaid
+flowchart LR
+    macOS([macOS]) --> Services
+    Services["<b>Services</b><br>music, calendar, battery,<br>audio, shelf, timer"] --> Model["<b>NotchModel</b><br>what to show"]
+    Settings["<b>AppSettings</b><br>settings.json"] --> Services
+    Settings --> Model
+    Model --> Layout["<b>NotchLayout</b><br>how big it is"]
+    Layout --> Views["<b>Views</b><br>draw it"]
+    Layout --> Window["<b>Window</b><br>hover, click, swipe"]
+    Window --> Model
+```
+
+Each feature is one folder with a service that holds state and the views that read it. The same size is used to draw the notch and to decide whether the pointer is over it, so the two can't disagree.
+
+Putting your own message in the notch takes one line:
+
+```swift
+hud.show(HUDEvent(symbol: "bell.fill", message: "Build finished"))
+```
+
+[Architecture](docs/ARCHITECTURE.md) covers the rest, including how Revera reads Now Playing on current versions of macOS.
+
+## What's in this repository
+
+```
+apps/
+  mac/     The app, in Swift and SwiftUI
+  web/     The website, in Next.js and TypeScript
+docs/      Architecture and settings
+```
+
+| Command | What it does |
+|:--|:--|
+| `make install` | Build the app and put it in Applications |
+| `make test` | Run the app's tests |
+| `make web` | Run the website at localhost:3000 |
+| `make web-check` | Lint, build and type-check the website |
+
+To work on the app, open `apps/mac/Revera.xcodeproj` and press Run. [CONTRIBUTING.md](CONTRIBUTING.md) has step-by-step recipes for adding a setting, a tab or a widget.
 
 ## Privacy
 
-Revera makes no network requests. Calendar, camera and Accessibility access are each requested only when you turn on the feature that needs them.
+Revera makes no network requests. It asks for calendar, camera or Accessibility access only when you turn on the feature that needs it. Files on the shelf are references, so removing one never touches the file.
 
 ## License
 
