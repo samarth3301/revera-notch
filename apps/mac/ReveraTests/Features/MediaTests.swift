@@ -88,3 +88,37 @@ struct ArtworkPaletteTests {
         #expect(color.alphaComponent == 1)
     }
 }
+
+struct DecodedArtworkTests {
+    private func encodedJPEG(side: Int) throws -> String {
+        let context = try #require(CGContext(
+            data: nil, width: side, height: side, bitsPerComponent: 8, bytesPerRow: 0,
+            space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue))
+        context.setFillColor(red: 0.1, green: 0.3, blue: 0.9, alpha: 1)
+        context.fill(CGRect(x: 0, y: 0, width: side, height: side))
+        let image = try #require(context.makeImage())
+        let jpeg = try #require(NSBitmapImageRep(cgImage: image).representation(using: .jpeg, properties: [:]))
+        return jpeg.base64EncodedString()
+    }
+
+    @Test func largeArtworkIsScaledDown() async throws {
+        let artwork = await DecodedArtwork.decode(base64: try encodedJPEG(side: 3000))
+        let image = try #require(artwork.image)
+        #expect(image.width == DecodedArtwork.maxPixelSize)
+        #expect(image.height == DecodedArtwork.maxPixelSize)
+        let tint = try #require(artwork.tint?.usingColorSpace(.sRGB))
+        #expect(tint.blueComponent > tint.redComponent + 0.3)
+    }
+
+    @Test func smallArtworkKeepsItsSize() async throws {
+        let artwork = await DecodedArtwork.decode(base64: try encodedJPEG(side: 300))
+        #expect(artwork.image?.width == 300)
+    }
+
+    @Test(arguments: ["", "not an image"])
+    func unreadableArtworkHasNoImageOrTint(encoded: String) async {
+        let artwork = await DecodedArtwork.decode(base64: encoded)
+        #expect(artwork.image == nil)
+        #expect(artwork.tint == nil)
+    }
+}

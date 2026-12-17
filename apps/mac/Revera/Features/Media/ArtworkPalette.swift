@@ -1,6 +1,6 @@
 import AppKit
 
-enum ArtworkPalette {
+nonisolated enum ArtworkPalette {
     private static let gridSize = 24
     private static let hueBuckets = 12
 

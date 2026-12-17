@@ -69,20 +69,24 @@ final class NowPlayingService {
         let decoder = JSONDecoder()
         do {
             for try await line in output.fileHandleForReading.bytes.lines {
-                if let message = try? decoder.decode(NowPlayingMessage.self, from: Data(line.utf8)) {
-                    receive(message)
+                guard let message = try? decoder.decode(NowPlayingMessage.self, from: Data(line.utf8)) else { continue }
+                var artwork: DecodedArtwork?
+                if let encoded = message.artwork {
+                    artwork = await DecodedArtwork.decode(base64: encoded)
                 }
+                guard self.process === process else { break }
+                receive(message, artwork: artwork)
             }
         } catch {}
         if self.process === process { clear() }
     }
 
-    private func receive(_ message: NowPlayingMessage) {
+    private func receive(_ message: NowPlayingMessage, artwork decoded: DecodedArtwork?) {
         let previous = item
         item = message.item()
-        if let encoded = message.artwork {
-            artwork = Data(base64Encoded: encoded).flatMap(NSImage.init(data:))
-            artworkTint = artwork.flatMap(ArtworkPalette.dominantColor)
+        if let decoded {
+            artwork = decoded.image.map { NSImage(cgImage: $0, size: .zero) }
+            artworkTint = decoded.tint
         }
         updateIdle()
         if let item, item.isPlaying, let previous, !item.isSameTrack(as: previous) { onTrackChange?() }
