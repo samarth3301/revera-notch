@@ -1,0 +1,585 @@
+.notch {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  z-index: 20;
+  transform: translateX(-50%);
+  color: #fff;
+  font-size: 13px;
+  line-height: 1.3;
+  font-family: var(--notch-font, inherit);
+  filter: drop-shadow(0 8px 14px rgb(0 0 0 / calc(var(--openness, 0) * 0.35)));
+}
+
+.notch button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.notch-body {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  overflow: hidden;
+}
+
+.notch-body::before {
+  content: "";
+  position: absolute;
+  inset: var(--bar) 0 0;
+  opacity: var(--openness, 0);
+  background: var(
+    --backdrop,
+    linear-gradient(
+      transparent,
+      color-mix(in srgb, var(--tint) 24%, transparent)
+    )
+  );
+}
+
+.icon {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+  display: block;
+  flex: none;
+}
+
+.closed {
+  position: absolute;
+  inset: 0 var(--flare) auto;
+  height: var(--bar);
+  display: flex;
+  justify-content: space-between;
+  opacity: var(--closed-opacity, 1);
+}
+
+.wing {
+  width: var(--wing);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.wing > * {
+  grid-area: 1 / 1;
+  transition: opacity 0.2s;
+}
+
+.wing-text {
+  font-size: 12px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.wing-icon {
+  color: var(--wing-tint, #fff);
+}
+
+.notch:not([data-activity="media"]) .bars,
+.notch[data-activity="media"] :is(.wing-text, .wing-icon) {
+  opacity: 0;
+}
+
+.bars {
+  display: flex;
+  gap: 2px;
+  align-items: center;
+  height: 14px;
+}
+
+.bars b {
+  width: 2.5px;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--tint);
+  transform: scaleY(0.35);
+  animation: bounce 0.46s ease-in-out infinite alternate;
+}
+
+.bars b:nth-child(2) {
+  animation-duration: 0.62s;
+}
+
+.bars b:nth-child(3) {
+  animation-duration: 0.38s;
+}
+
+.bars b:nth-child(4) {
+  animation-duration: 0.54s;
+}
+
+.notch[data-playing="false"] .bars b {
+  animation: none;
+}
+
+@keyframes bounce {
+  from {
+    transform: scaleY(0.25);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+.art-slot {
+  display: block;
+  aspect-ratio: 1;
+}
+
+[data-slot="closed"] {
+  height: 20px;
+}
+
+[data-slot="open"] {
+  height: 100%;
+  flex: none;
+}
+
+.art {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100px;
+  height: 100px;
+  transform-origin: 0 0;
+  border-radius: 12px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.art svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.open {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: var(--open-w);
+  height: var(--open-h);
+  transform: translateX(-50%) scale(calc(0.9 + 0.1 * var(--openness, 0)));
+  transform-origin: 50% 0;
+  opacity: var(--open-opacity, 0);
+  visibility: hidden;
+}
+
+.notch[data-mounted] .open {
+  visibility: visible;
+}
+
+.open-bar {
+  height: var(--bar);
+  padding: 0 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.tabs {
+  display: flex;
+  gap: 2px;
+}
+
+.tabs button {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: rgb(255 255 255 / 0.62);
+}
+
+.tabs button:hover {
+  background: rgb(255 255 255 / 0.1);
+}
+
+.tabs [aria-selected="true"] {
+  background: rgb(255 255 255 / 0.18);
+  color: #fff;
+}
+
+.battery {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  color: rgb(255 255 255 / 0.62);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.battery .icon {
+  width: 21px;
+  color: #73e68c;
+}
+
+.panel {
+  position: absolute;
+  inset: var(--bar) 0 0;
+  padding: 10px 22px 22px;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.16s,
+    visibility 0.16s;
+}
+
+.panel.active {
+  opacity: 1;
+  visibility: inherit;
+}
+
+.home {
+  display: grid;
+  grid-template-columns: 1.08fr 1fr;
+  gap: 22px;
+}
+
+.player {
+  display: flex;
+  gap: 14px;
+  min-width: 0;
+  min-height: 0;
+}
+
+.track {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 3px 0;
+  color: rgb(255 255 255 / 0.62);
+}
+
+.track strong {
+  font-size: 16px;
+  font-weight: 650;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.controls {
+  margin: auto 0 0 -7px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #fff;
+}
+
+.controls button {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+
+.controls button:hover {
+  background: rgb(255 255 255 / 0.1);
+}
+
+.icon.big {
+  width: 22px;
+  height: 22px;
+}
+
+.agenda {
+  display: flex;
+  gap: 14px;
+  min-width: 0;
+}
+
+.date {
+  color: rgb(255 255 255 / 0.62);
+}
+
+.date b {
+  display: block;
+  color: #fff;
+  font-size: 34px;
+  line-height: 1;
+  font-stretch: 75%;
+  font-weight: 700;
+}
+
+.agenda ul {
+  list-style: none;
+  margin: 2px 0 0;
+  padding: 0;
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+
+.agenda li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-left: 10px;
+  background: linear-gradient(var(--c), var(--c)) 0 / 3px 100% no-repeat;
+}
+
+.agenda li div {
+  min-width: 0;
+  font-size: 12px;
+  color: rgb(255 255 255 / 0.62);
+}
+
+.agenda li b {
+  display: block;
+  color: #fff;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.notch .pill,
+.pill {
+  font-size: 12.5px;
+  font-weight: 600;
+  height: 26px;
+  padding: 0 12px;
+  border-radius: 13px;
+  background: rgb(255 255 255 / 0.14);
+  color: #fff;
+  border: 0;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.notch .pill.light {
+  background: #fff;
+  color: #000;
+}
+
+.pill:hover {
+  filter: brightness(1.25);
+}
+
+.pill.light:hover {
+  filter: brightness(0.88);
+}
+
+.empty {
+  height: 100%;
+  margin: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 8px;
+  color: rgb(255 255 255 / 0.62);
+  border-radius: 14px;
+}
+
+.empty .icon {
+  width: 22px;
+  height: 22px;
+}
+
+.dragging .shelf {
+  --dash: rgb(255 255 255 / 0.55);
+}
+
+.shelf::after {
+  content: "";
+  position: absolute;
+  inset: 4px 16px 14px;
+  border: 1.5px dashed var(--dash, transparent);
+  border-radius: 14px;
+  pointer-events: none;
+}
+
+.shelf-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.shelf-items button {
+  width: 96px;
+  padding: 8px 4px;
+  border-radius: 10px;
+  font-size: 11.5px;
+}
+
+.shelf-items button:hover {
+  background: rgb(255 255 255 / 0.1);
+}
+
+.thumb {
+  display: block;
+  width: 46px;
+  height: 56px;
+  margin: 0 auto 8px;
+  border-radius: 5px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.22);
+}
+
+.kind-image .thumb {
+  width: 64px;
+  background:
+    radial-gradient(circle at 68% 38%, #fff3d6 0 12%, transparent 13%),
+    linear-gradient(168deg, transparent 62%, #3c2a63 63%),
+    linear-gradient(195deg, transparent 52%, #8a4a86 53%),
+    linear-gradient(#5b4fa0, #ffab73);
+}
+
+.kind-pdf .thumb {
+  background:
+    linear-gradient(#d8484a 0 0) 8px 9px / 18px 5px no-repeat,
+    repeating-linear-gradient(transparent 0 5px, #c9ccd6 5px 6.5px) 8px 20px /
+    30px 27px no-repeat,
+    #fff;
+}
+
+.kind-text .thumb {
+  background:
+    repeating-linear-gradient(transparent 0 5px, #b9bdca 5px 6.5px) 8px 6px /
+    30px 40px no-repeat,
+    #fff;
+}
+
+.timer {
+  text-align: center;
+  color: rgb(255 255 255 / 0.62);
+}
+
+.timer > div {
+  height: 100%;
+  display: grid;
+  place-content: center;
+  gap: 10px;
+}
+
+.timer > div > div {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+.presets button {
+  width: 60px;
+  height: 54px;
+  border-radius: 14px;
+  background: rgb(255 255 255 / 0.1);
+  font-size: 11px;
+  color: rgb(255 255 255 / 0.62);
+}
+
+.presets button:hover {
+  background: rgb(255 255 255 / 0.18);
+}
+
+.presets b {
+  display: block;
+  font-size: 22px;
+  line-height: 1.05;
+  font-stretch: 75%;
+  color: #fff;
+}
+
+.count {
+  font-size: 52px;
+  line-height: 1;
+  font-weight: 700;
+  font-stretch: 75%;
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+}
+
+.edge {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  fill: none;
+  stroke-linecap: round;
+  stroke-width: var(--edge-w, 2.5);
+}
+
+.edge-track {
+  stroke: rgb(255 255 255 / 0.16);
+}
+
+.edge-fill {
+  stroke: var(--edge-tint, var(--tint));
+  filter: drop-shadow(0 0 5px var(--edge-tint, var(--tint)));
+  transition: stroke 0.3s;
+}
+
+.seek {
+  position: absolute;
+  bottom: -4px;
+  left: var(--flare);
+  right: var(--flare);
+  width: auto;
+  margin: 0;
+  height: 18px;
+  opacity: 0;
+  cursor: ew-resize;
+  display: none;
+  touch-action: none;
+}
+
+.notch[data-seek] .seek {
+  display: block;
+  width: calc(100% - 2 * var(--flare));
+}
+
+.notch[data-seek]:has(.seek:is(:hover, :focus-visible)) {
+  --edge-w: 5;
+}
+
+.notch .notch-toggle {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: #000;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.notch .notch-toggle:focus-visible {
+  opacity: 1;
+}
+
+.volume .icon {
+  width: 24px;
+  height: 24px;
+}
+
+.terminal .pill {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+}
+
+.announcer {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  margin: 0;
+}

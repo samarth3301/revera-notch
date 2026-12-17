@@ -1,0 +1,61 @@
+@media (max-width: 820px) {
+  .sun {
+    width: 60px;
+    height: 60px;
+    margin: -30px;
+    top: 25vh;
+    transform: translateX(var(--sun-x));
+  }
+  .menubar nav a:not(.brand) {
+    display: none;
+  }
+  .agenda {
+    display: none;
+  }
+  .home {
+    grid-template-columns: 1fr;
+  }
+  [data-scene="calendar"] .agenda {
+    display: flex;
+  }
+  [data-scene="calendar"] .player {
+    display: none;
+  }
+  .customize,
+  .install {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .scene {
+    padding-top: 220px;
+  }
+  .hero {
+    padding-top: 90px;
+  }
+  .desktop-files {
+    gap: 4px;
+  }
+  .file {
+    width: 104px;
+  }
+  .terminal {
+    padding-bottom: 54px;
+  }
+  .terminal pre {
+    font-size: 12.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto;
+  }
+  .page,
+  .menubar,
+  .sun {
+    transition: none;
+  }
+  .bars b {
+    animation: none;
+    transform: scaleY(0.6);
+  }
+}

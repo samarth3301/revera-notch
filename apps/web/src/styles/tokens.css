@@ -1,0 +1,125 @@
+@property --sky-top {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #8fa6de;
+}
+
+@property --sky-low {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #ffd9c7;
+}
+
+@property --far {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #cfbfdd;
+}
+
+@property --mid {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #bcaed6;
+}
+
+@property --near {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #a99fce;
+}
+
+@property --sun {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #fff1dc;
+}
+
+:root {
+  --tint: #ffc861;
+  --bar: 34px;
+  --gutter: clamp(20px, 6vw, 96px);
+  scroll-behavior: smooth;
+}
+
+[data-sky="dawn"] {
+  --sun-x: 80vw;
+  --sun-y: 65vh;
+  --sky-top: #8fa6de;
+  --sky-low: #ffd9c7;
+  --far: #cfbfdd;
+  --mid: #bcaed6;
+  --near: #a99fce;
+  --sun: #fff1dc;
+}
+
+[data-sky="morning"] {
+  --sun-x: 74vw;
+  --sun-y: 42vh;
+  --ink: #0e2a3f;
+  --sky-top: #7db7ee;
+  --sky-low: #e8f4fb;
+  --far: #bddbe9;
+  --mid: #a3ccd8;
+  --near: #8fbfc6;
+  --sun: #fffbe9;
+}
+
+[data-sky="noon"] {
+  --sun-x: 33vw;
+  --sun-y: 36vh;
+  --ink: #06263f;
+  --sky-top: #58a6ee;
+  --sky-low: #d5eeff;
+  --far: #aed9dc;
+  --mid: #97ccbe;
+  --near: #86bda5;
+  --sun: #ffffff;
+}
+
+[data-sky="afternoon"] {
+  --sun-x: 24vw;
+  --sun-y: 46vh;
+  --ink: #1c2b22;
+  --sky-top: #6cabde;
+  --sky-low: #faebca;
+  --far: #d0d5b0;
+  --mid: #bac797;
+  --near: #a5b684;
+  --sun: #fff6d0;
+}
+
+[data-sky="sunset"] {
+  --sun-x: 17vw;
+  --sun-y: 68vh;
+  --ink: #fff6f0;
+  --sky-top: #383180;
+  --sky-low: #cf6a78;
+  --far: #9d4c78;
+  --mid: #743b70;
+  --near: #4c2b5e;
+  --sun: #ffcf9a;
+}
+
+[data-sky="night"] {
+  --sun-x: 82vw;
+  --sun-y: 46vh;
+  --ink: #f1efff;
+  --sky-top: #0e1238;
+  --sky-low: #3b3a78;
+  --far: #2a2c62;
+  --mid: #1f2150;
+  --near: #14163a;
+  --sun: #f3efff;
+}
+
+[data-sky="late"] {
+  --sun-x: 76vw;
+  --sun-y: 27vh;
+  --ink: #f1efff;
+  --sky-top: #080a24;
+  --sky-low: #23265c;
+  --far: #1a1d49;
+  --mid: #131537;
+  --near: #0b0d26;
+  --sun: #dcdcff;
+}

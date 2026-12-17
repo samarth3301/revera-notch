@@ -1,0 +1,40 @@
+.wallpaper {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: linear-gradient(to bottom, var(--sky-top), var(--sky-low) 82%);
+}
+
+.sun {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 92px;
+  height: 92px;
+  margin: -46px;
+  border-radius: 50%;
+  background: var(--sun);
+  box-shadow: 0 0 90px 36px color-mix(in srgb, var(--sun) 45%, transparent);
+  transform: translate(var(--sun-x), var(--sun-y));
+  transition: transform 1.8s cubic-bezier(0.3, 0.1, 0.2, 1);
+}
+
+.ridges {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 38vh;
+}
+
+.far {
+  fill: var(--far);
+}
+
+.mid {
+  fill: var(--mid);
+}
+
+.near {
+  fill: var(--near);
+}
