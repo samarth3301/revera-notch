@@ -97,7 +97,7 @@ static void readCommands(void) {
     NSFileHandle *input = NSFileHandle.fileHandleWithStandardInput;
     input.readabilityHandler = ^(NSFileHandle *handle) {
         NSData *chunk = handle.availableData;
-        // Closed stdin means Brim is gone.
+        // Closed stdin means Revera is gone.
         if (chunk.length == 0) exit(0);
         [buffer appendData:chunk];
 
@@ -128,7 +128,7 @@ static BOOL loadMediaRemote(void) {
     return YES;
 }
 
-__attribute__((visibility("default"))) void brim_now_playing_main(void) {
+__attribute__((visibility("default"))) void revera_now_playing_main(void) {
     @autoreleasepool {
         if (!loadMediaRemote()) {
             fputs("MediaRemote is unavailable\n", stderr);

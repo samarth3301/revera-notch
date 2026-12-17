@@ -1,6 +1,6 @@
 BUILD = build
-XCODEBUILD = xcodebuild -project Brim.xcodeproj -scheme Brim -derivedDataPath $(BUILD) -quiet
-APP = $(BUILD)/Build/Products/Release/Brim.app
+XCODEBUILD = xcodebuild -project Revera.xcodeproj -scheme Revera -derivedDataPath $(BUILD) -quiet
+APP = $(BUILD)/Build/Products/Release/Revera.app
 
 .PHONY: build test install clean
 
@@ -11,10 +11,10 @@ test:
 	$(XCODEBUILD) test
 
 install: build
-	-pkill -x Brim
-	rm -rf /Applications/Brim.app
+	-pkill -x Revera
+	rm -rf /Applications/Revera.app
 	cp -R $(APP) /Applications/
-	open /Applications/Brim.app
+	open /Applications/Revera.app
 
 clean:
 	rm -rf $(BUILD)
