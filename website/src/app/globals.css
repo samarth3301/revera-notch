@@ -845,6 +845,8 @@ h3 {
   background: rgb(255 255 255 / 0.28);
 }
 .file.lifted {
+  color: #fff;
+  background: rgb(0 0 0 / 0.45);
   position: relative;
   z-index: 25;
   cursor: grabbing;
@@ -1036,6 +1038,13 @@ footer a {
 }
 
 @media (max-width: 820px) {
+  .sun {
+    width: 60px;
+    height: 60px;
+    margin: -30px;
+    top: 25vh;
+    transform: translateX(var(--sun-x));
+  }
   .menubar nav a:not(.brand) {
     display: none;
   }
@@ -1094,6 +1103,6 @@ fieldset.swatches {
   margin-inline: 0;
 }
 .swatches [aria-pressed="true"] {
-  outline: 2px solid currentColor;
+  outline: 2px solid var(--ink);
   outline-offset: 4px;
 }

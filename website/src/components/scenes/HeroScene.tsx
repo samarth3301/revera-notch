@@ -19,7 +19,7 @@ export function HeroScene() {
         </div>
       </div>
       <p className="hint">
-        The notch at the top of this page works. Point at it, or just scroll and
+        The notch at the top of this page works. Open it, or just scroll and
         watch its edge.
       </p>
     </Scene>
