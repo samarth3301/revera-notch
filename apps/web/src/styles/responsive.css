@@ -51,6 +51,7 @@
   }
   .page,
   .menubar,
+  .wallpaper,
   .sun {
     transition: none;
   }

@@ -12,14 +12,7 @@ body {
   font-size: 18px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
-  transition:
-    color 0.8s,
-    --sky-top 1.2s,
-    --sky-low 1.2s,
-    --far 1.2s,
-    --mid 1.2s,
-    --near 1.2s,
-    --sun 1.2s;
+  transition: color 0.8s;
 }
 
 .skip {
@@ -54,7 +47,9 @@ body {
   font-size: 13.5px;
   font-weight: 500;
   color: var(--ink);
-  transition: color 0.8s;
+  transition:
+    color 0.8s,
+    --sky-top 1.2s;
   background: color-mix(in srgb, var(--sky-top) 55%, transparent);
   backdrop-filter: blur(22px) saturate(1.4);
 }

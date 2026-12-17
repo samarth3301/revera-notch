@@ -1,3 +1,45 @@
+@property --openness {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --closed-opacity {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+
+@property --open-opacity {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --flare {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --wing {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --open-w {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --open-h {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
 .notch {
   position: fixed;
   top: 0;
@@ -21,6 +63,13 @@
 }
 
 .notch-body {
+  --openness: inherit;
+  --closed-opacity: inherit;
+  --open-opacity: inherit;
+  --flare: inherit;
+  --wing: inherit;
+  --open-w: inherit;
+  --open-h: inherit;
   position: absolute;
   inset: 0;
   background: #000;
@@ -28,6 +77,7 @@
 }
 
 .notch-body::before {
+  --openness: inherit;
   content: "";
   position: absolute;
   inset: var(--bar) 0 0;
@@ -50,6 +100,9 @@
 }
 
 .closed {
+  --closed-opacity: inherit;
+  --flare: inherit;
+  --wing: inherit;
   position: absolute;
   inset: 0 var(--flare) auto;
   height: var(--bar);
@@ -59,6 +112,7 @@
 }
 
 .wing {
+  --wing: inherit;
   width: var(--wing);
   display: grid;
   place-items: center;
@@ -118,6 +172,11 @@
   animation: none;
 }
 
+.notch[data-closed-hidden] .bars b,
+.notch:not([data-activity="media"]) .bars b {
+  animation-play-state: paused;
+}
+
 @keyframes bounce {
   from {
     transform: scaleY(0.25);
@@ -160,6 +219,10 @@
 }
 
 .open {
+  --open-w: inherit;
+  --open-h: inherit;
+  --open-opacity: inherit;
+  --openness: inherit;
   position: absolute;
   top: 0;
   left: 50%;
@@ -525,6 +588,7 @@
 }
 
 .seek {
+  --flare: inherit;
   position: absolute;
   bottom: -4px;
   left: var(--flare);
