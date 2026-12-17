@@ -53,6 +53,7 @@ final class NotchWindowController {
 
     func open(_ tab: NotchTab? = nil) {
         pendingClose?.cancel()
+        pendingClose = nil
         hasPointerVisited = isPointerInside
         model.open(tab)
         panel.orderFrontRegardless()
