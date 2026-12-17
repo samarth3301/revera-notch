@@ -30,6 +30,17 @@ struct NowPlayingTests {
         #expect(item(duration: 0).progress(at: reportedAt) == 0)
     }
 
+    @Test func secondsUntilEndFollowRate() {
+        #expect(item().secondsUntilEnd(at: reportedAt + 10) == 140)
+        #expect(item(rate: 2).secondsUntilEnd(at: reportedAt) == 75)
+    }
+
+    @Test func secondsUntilEndAreNilWhenNotMoving() {
+        #expect(item(isPlaying: false).secondsUntilEnd(at: reportedAt) == nil)
+        #expect(item(duration: 0).secondsUntilEnd(at: reportedAt) == nil)
+        #expect(item().secondsUntilEnd(at: reportedAt + 1000) == nil)
+    }
+
     @Test func messageDecodesCompleteLine() throws {
         let message = try decode("""
             {"title": "Song", "artist": "Artist", "album": "Album", "duration": 200, "elapsed": 50.5, "rate": 1.5,
@@ -88,6 +99,7 @@ struct ArtworkPaletteTests {
         #expect(color.alphaComponent == 1)
     }
 }
+
 
 struct DecodedArtworkTests {
     private func encodedJPEG(side: Int) throws -> String {

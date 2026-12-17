@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// The notch outline: flared at the screen edge, rounded at the bottom.
-struct NotchShape: Shape {
+struct NotchShape: Shape, Equatable {
     var flare: Double
     var cornerRadius: Double
 

@@ -1,4 +1,4 @@
-import CoreGraphics
+import QuartzCore
 import Testing
 @testable import Revera
 
@@ -111,5 +111,49 @@ struct BatteryStateTests {
         #expect(event(from: (60, false), to: (59, false)) == nil)
         #expect(event(from: (21, true), to: (20, true)) == nil)
         #expect(event(from: (19, false), to: (21, false)) == nil)
+    }
+}
+
+
+struct PlaybackGaugeTests {
+    private typealias GaugeView = PlaybackGauge.GaugeView
+
+    private func values(_ animation: CAKeyframeAnimation?) -> [Double] {
+        (animation?.values ?? []).compactMap { $0 as? Double }
+    }
+
+    private func keyTimes(_ animation: CAKeyframeAnimation?) -> [Double] {
+        (animation?.keyTimes ?? []).map(\.doubleValue)
+    }
+
+    @Test func firstShowingRunsStraightToTheEnd() {
+        let animation = GaugeView.fillAnimation(from: nil, to: 0.25, secondsUntilEnd: 150)
+        #expect(values(animation) == [0.25, 1])
+        #expect(keyTimes(animation) == [0, 1])
+        #expect(animation?.duration == 150)
+    }
+
+    @Test func updatesBlendFromWhatIsShownThenRunToTheEnd() {
+        let animation = GaugeView.fillAnimation(from: 0.1, to: 0.5, secondsUntilEnd: 100)
+        #expect(values(animation) == [0.1, 0.5 + 0.5 * GaugeView.blendDuration / 100, 1])
+        #expect(keyTimes(animation) == [0, GaugeView.blendDuration / 100, 1])
+        #expect(animation?.duration == 100)
+    }
+
+    @Test func nearTheEndRunsStraightToTheEnd() {
+        let animation = GaugeView.fillAnimation(from: 0.99, to: 0.999, secondsUntilEnd: 0.2)
+        #expect(values(animation) == [0.99, 1])
+        #expect(animation?.duration == 0.2)
+    }
+
+    @Test func pausingBlendsToTheHeldLevel() {
+        let animation = GaugeView.fillAnimation(from: 0.3, to: 0.4, secondsUntilEnd: nil)
+        #expect(values(animation) == [0.3, 0.4])
+        #expect(animation?.duration == GaugeView.blendDuration)
+    }
+
+    @Test func stillLevelsNeedNoAnimation() {
+        #expect(GaugeView.fillAnimation(from: nil, to: 0.4, secondsUntilEnd: nil) == nil)
+        #expect(GaugeView.fillAnimation(from: 0.4, to: 0.4, secondsUntilEnd: nil) == nil)
     }
 }

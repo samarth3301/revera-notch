@@ -23,6 +23,13 @@ struct NowPlaying: Equatable {
         duration > 0 ? elapsed(at: date) / duration : 0
     }
 
+    /// Nil while the position is not moving towards the end.
+    func secondsUntilEnd(at date: Date) -> TimeInterval? {
+        guard isPlaying, duration > 0, rate > 0 else { return nil }
+        let remaining = (duration - elapsed(at: date)) / rate
+        return remaining > 0 ? remaining : nil
+    }
+
     func isSameTrack(as other: NowPlaying?) -> Bool {
         title == other?.title && artist == other?.artist && album == other?.album
     }
