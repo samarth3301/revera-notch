@@ -75,6 +75,7 @@ export function NotchStory() {
   return (
     <section
       ref={sectionRef}
+      id="features"
       className="story"
       aria-label="What Revera shows"
       style={{ height: `${(TOTAL_SCREENS + 1) * 100}vh` }}

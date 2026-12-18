@@ -1,4 +1,5 @@
 import { CopyButton } from "@/components/CopyButton";
+import { SiteFooter } from "@/components/SiteFooter";
 import { Hero } from "@/features/hero/Hero";
 import { Notch } from "@/features/notch/components/Notch";
 import { NotchProvider } from "@/features/notch/state/NotchProvider";
@@ -24,7 +25,7 @@ export default function Home() {
         Skip to download
       </a>
       <Notch />
-      <main>
+      <main id="top">
         <Hero />
         <NotchStory />
 
@@ -97,10 +98,7 @@ export default function Home() {
           </details>
         </section>
       </main>
-      <footer className="footer">
-        <span>Revera is free and open source under the MIT license.</span>
-        <a href={REPOSITORY_URL}>Source on GitHub</a>
-      </footer>
+      <SiteFooter />
     </NotchProvider>
   );
 }
