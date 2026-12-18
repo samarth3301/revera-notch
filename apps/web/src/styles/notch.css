@@ -406,8 +406,7 @@
   text-overflow: ellipsis;
 }
 
-.notch .pill,
-.pill {
+.notch .pill {
   font-size: 12.5px;
   font-weight: 600;
   height: 26px;
@@ -447,74 +446,6 @@
 .empty .icon {
   width: 22px;
   height: 22px;
-}
-
-.dragging .shelf {
-  --dash: rgb(255 255 255 / 0.55);
-}
-
-.shelf::after {
-  content: "";
-  position: absolute;
-  inset: 4px 16px 14px;
-  border: 1.5px dashed var(--dash, transparent);
-  border-radius: 14px;
-  pointer-events: none;
-}
-
-.shelf-items {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.shelf-items button {
-  width: 96px;
-  padding: 8px 4px;
-  border-radius: 10px;
-  font-size: 11.5px;
-}
-
-.shelf-items button:hover {
-  background: rgb(255 255 255 / 0.1);
-}
-
-.thumb {
-  display: block;
-  width: 46px;
-  height: 56px;
-  margin: 0 auto 8px;
-  border-radius: 5px;
-  background: #fff;
-  box-shadow: 0 2px 8px rgb(0 0 0 / 0.22);
-}
-
-.kind-image .thumb {
-  width: 64px;
-  background:
-    radial-gradient(circle at 68% 38%, #fff3d6 0 12%, transparent 13%),
-    linear-gradient(168deg, transparent 62%, #3c2a63 63%),
-    linear-gradient(195deg, transparent 52%, #8a4a86 53%),
-    linear-gradient(#5b4fa0, #ffab73);
-}
-
-.kind-pdf .thumb {
-  background:
-    linear-gradient(#d8484a 0 0) 8px 9px / 18px 5px no-repeat,
-    repeating-linear-gradient(transparent 0 5px, #c9ccd6 5px 6.5px) 8px 20px /
-    30px 27px no-repeat,
-    #fff;
-}
-
-.kind-text .thumb {
-  background:
-    repeating-linear-gradient(transparent 0 5px, #b9bdca 5px 6.5px) 8px 6px /
-    30px 40px no-repeat,
-    #fff;
 }
 
 .timer {
@@ -626,17 +557,6 @@
 
 .notch .notch-toggle:focus-visible {
   opacity: 1;
-}
-
-.volume .icon {
-  width: 24px;
-  height: 24px;
-}
-
-.terminal .pill {
-  position: absolute;
-  right: 12px;
-  bottom: 12px;
 }
 
 .announcer {

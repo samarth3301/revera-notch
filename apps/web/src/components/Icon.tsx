@@ -7,10 +7,6 @@ const stroke = {
   strokeLinecap: "round",
 } as const;
 
-const speaker = (
-  <path d="M9.2 4.3v11.4c0 .6-.7.9-1.1.5L5 13.2H2.9c-.5 0-.9-.4-.9-.9V7.7c0-.5.4-.9.9-.9H5l3.1-3c.4-.4 1.1-.1 1.1.5Z" />
-);
-
 const ICONS = {
   home: (
     <path d="M10 2.6 2.4 9.2c-.6.5-.2 1.4.5 1.4H4v5.2c0 .7.5 1.2 1.2 1.2h3v-4.2h3.6V17h3c.7 0 1.2-.5 1.2-1.2v-5.2h1.1c.7 0 1.1-.9.5-1.4Z" />
@@ -35,21 +31,6 @@ const ICONS = {
   ),
   play: (
     <path d="M6 4.2v11.6c0 .7.7 1.1 1.3.7l9-5.8a.8.8 0 0 0 0-1.4l-9-5.8c-.6-.4-1.3 0-1.3.7Z" />
-  ),
-  sound: (
-    <>
-      {speaker}
-      <path
-        {...stroke}
-        d="M12 7.4a3.7 3.7 0 0 1 0 5.2M14.3 5.2a6.8 6.8 0 0 1 0 9.6"
-      />
-    </>
-  ),
-  mute: (
-    <>
-      {speaker}
-      <path {...stroke} d="m12.5 8 4 4m0-4-4 4" />
-    </>
   ),
 } satisfies Record<string, ReactNode>;
 
