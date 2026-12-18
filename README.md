@@ -10,7 +10,7 @@ The bottom edge is a gauge you can read at a glance, and drag to seek.
 ![macOS 15 or later](https://img.shields.io/badge/macOS-15%2B-383180?logo=apple&logoColor=white)
 ![Swift 6](https://img.shields.io/badge/Swift-6-cf6a78?logo=swift&logoColor=white)
 ![No dependencies](https://img.shields.io/badge/dependencies-none-743b70)
-![MIT license](https://img.shields.io/badge/license-MIT-4c2b5e)
+![GPL-3.0 license](https://img.shields.io/badge/license-GPL--3.0-4c2b5e)
 
 [Install](#install) &nbsp;&nbsp; [Customize](#customize) &nbsp;&nbsp; [Script it](#script-it) &nbsp;&nbsp; [How it works](#how-it-works) &nbsp;&nbsp; [Contribute](CONTRIBUTING.md)
 
@@ -150,4 +150,6 @@ Revera makes no network requests. It asks for calendar, camera or Accessibility 
 
 ## License
 
-[MIT](LICENSE)
+Copyright © 2026 [samarth3301](https://github.com/samarth3301).
+
+Revera is free software under the [GNU General Public License v3.0](LICENSE). You can use, study, change and share it. If you distribute Revera or a modified version, you must make its source available under the same license.

@@ -286,7 +286,7 @@
 				INFOPLIST_KEY_LSUIElement = YES;
 				INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription = "Revera shows your upcoming events in the notch.";
 				INFOPLIST_KEY_NSCameraUsageDescription = "Revera shows your camera in the Mirror tab.";
-				INFOPLIST_KEY_NSHumanReadableCopyright = "MIT License";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © 2026 samarth3301. Licensed under the GPL-3.0.";
 				INFOPLIST_KEY_NSRemindersFullAccessUsageDescription = "Revera shows reminders that are due in the notch.";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -458,7 +458,7 @@
 				INFOPLIST_KEY_LSUIElement = YES;
 				INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription = "Revera shows your upcoming events in the notch.";
 				INFOPLIST_KEY_NSCameraUsageDescription = "Revera shows your camera in the Mirror tab.";
-				INFOPLIST_KEY_NSHumanReadableCopyright = "MIT License";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © 2026 samarth3301. Licensed under the GPL-3.0.";
 				INFOPLIST_KEY_NSRemindersFullAccessUsageDescription = "Revera shows reminders that are due in the notch.";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
