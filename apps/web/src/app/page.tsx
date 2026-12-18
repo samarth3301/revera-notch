@@ -1,17 +1,13 @@
 import { CopyButton } from "@/components/CopyButton";
+import { Hero } from "@/features/hero/Hero";
 import { Notch } from "@/features/notch/components/Notch";
 import { NotchProvider } from "@/features/notch/state/NotchProvider";
-import { REPOSITORY_URL } from "@/lib/links";
+import { NotchStory } from "@/features/story/NotchStory";
+import { DOWNLOAD_URL, REPOSITORY_URL } from "@/lib/links";
 
-const FEATURES = [
-  ["Music", "Artwork, controls and a progress line you can drag to seek."],
-  ["Calendar", "Your next events, with a Join button for video calls."],
-  ["Shelf", "Drop files on the notch and pick them up later."],
-  ["Timer", "A countdown that stays visible while the notch is closed."],
-  ["Volume and brightness", "A slim indicator in place of the system one."],
-  ["Battery", "Charging and low battery, shown where you already look."],
-  ["Mirror", "A quick camera check before a call."],
-];
+const BUILD_COMMANDS = `git clone ${REPOSITORY_URL}.git
+cd revera-notch
+make install`;
 
 const SETTINGS_EXAMPLE = `{
   "appearance": {
@@ -21,68 +17,88 @@ const SETTINGS_EXAMPLE = `{
   }
 }`;
 
-const INSTALL_COMMANDS = `git clone ${REPOSITORY_URL}.git
-cd revera-notch
-make install`;
-
 export default function Home() {
   return (
     <NotchProvider>
-      <a className="skip" href="#main">
-        Skip to content
+      <a className="skip" href="#install">
+        Skip to download
       </a>
       <Notch />
-      <main id="main" className="site">
-        <header className="intro">
-          <h1>Revera</h1>
-          <p className="lede">
-            Your MacBook&apos;s notch, put to work. Music, meetings, files and
-            timers, one hover away.
-          </p>
-          <p className="hint">
-            Hover or tap the notch at the top of this page.
-          </p>
-        </header>
+      <main>
+        <Hero />
+        <NotchStory />
 
-        <section aria-labelledby="features">
-          <h2 id="features">What it shows</h2>
-          <dl className="rows">
-            {FEATURES.map(([name, detail]) => (
-              <div key={name}>
-                <dt>{name}</dt>
-                <dd>{detail}</dd>
-              </div>
-            ))}
-          </dl>
-        </section>
-
-        <section aria-labelledby="settings">
-          <h2 id="settings">Make it yours</h2>
-          <p>
-            Every option is in the Settings window and in one JSON file. Save
-            the file and the notch updates right away.
-          </p>
+        <section className="customize" aria-labelledby="customize">
+          <div className="customize-copy">
+            <h2 id="customize">Make it look like yours.</h2>
+            <p>
+              Colors, size, motion, which tabs appear and what they show. Change
+              it in Settings, or edit one JSON file and watch the notch update
+              as you save.
+            </p>
+          </div>
           <pre className="code">
             <code>{SETTINGS_EXAMPLE}</code>
           </pre>
         </section>
 
-        <section aria-labelledby="install">
-          <h2 id="install">Install</h2>
-          <p>
-            Native Swift, no dependencies, no network requests. Needs macOS 15
-            and Xcode 26.
+        <section
+          id="install"
+          className="install"
+          aria-labelledby="install-title"
+        >
+          <h2 id="install-title">Get Revera</h2>
+          <p className="install-lede">
+            Free and open source. Works on macOS 15 or later, on Apple silicon
+            and Intel Macs.
           </p>
-          <div className="code">
-            <pre>
-              <code>{INSTALL_COMMANDS}</code>
-            </pre>
-            <CopyButton text={INSTALL_COMMANDS} />
-          </div>
+          <a className="button big" href={DOWNLOAD_URL} download>
+            Download Revera.dmg
+          </a>
+
+          <ol className="steps">
+            <li>
+              <b>Open the download.</b>
+              <span>Double-click Revera.dmg in your Downloads folder.</span>
+            </li>
+            <li>
+              <b>Drag Revera into Applications.</b>
+              <span>
+                Drop the Revera icon onto the Applications folder next to it.
+              </span>
+            </li>
+            <li>
+              <b>Open it the first time.</b>
+              <span>
+                Revera isn&apos;t from the App Store, so macOS asks first. Open
+                Revera from Applications, choose Done, then go to System
+                Settings, Privacy &amp; Security, and click Open Anyway.
+              </span>
+            </li>
+            <li>
+              <b>Point at your notch.</b>
+              <span>
+                That&apos;s it. Settings live in the menu bar icon. Calendar,
+                camera and Accessibility access are only asked for when you turn
+                on something that needs them.
+              </span>
+            </li>
+          </ol>
+
+          <details className="source">
+            <summary>Build it from source instead</summary>
+            <p>You need Xcode 26 or later.</p>
+            <div className="code">
+              <pre>
+                <code>{BUILD_COMMANDS}</code>
+              </pre>
+              <CopyButton text={BUILD_COMMANDS} />
+            </div>
+          </details>
         </section>
       </main>
       <footer className="footer">
-        <span>MIT licensed.</span>
+        <span>Revera is free and open source under the MIT license.</span>
         <a href={REPOSITORY_URL}>Source on GitHub</a>
       </footer>
     </NotchProvider>
