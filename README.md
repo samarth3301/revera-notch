@@ -39,7 +39,16 @@ Open it by pointing at it, clicking it, swiping down with two fingers, or pressi
 
 ## Install
 
-You need macOS 15 or later and Xcode 26 or later.
+### Download
+
+1. Download **[Revera.dmg](https://revera.run/Revera.dmg)** (macOS 15 or later, Apple silicon and Intel).
+2. Open it and drag Revera into Applications.
+3. Open Revera from Applications. It isn't from the App Store, so macOS stops it the first time: choose **Done**, open **System Settings → Privacy & Security**, and click **Open Anyway**.
+4. Point at your notch. Settings are in the menu bar icon.
+
+### Build from source
+
+You need Xcode 26 or later.
 
 ```sh
 git clone https://github.com/samarth3301/revera-notch.git
@@ -47,7 +56,7 @@ cd revera-notch
 make install
 ```
 
-That builds the app, puts it in Applications and opens it.
+That builds the app, puts it in Applications and opens it. `make dmg` builds a universal Revera.dmg instead.
 
 > [!NOTE]
 > The build is signed for your Mac only. macOS ties permissions to the signature, so it can ask for calendar, camera or Accessibility access again after a rebuild. Choosing your own team in Xcode, under Signing & Capabilities, avoids that.
