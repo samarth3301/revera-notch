@@ -114,7 +114,7 @@ pre {
 
 h1 {
   margin: 0;
-  font-size: clamp(76px, 15vw, 188px);
+  font-size: clamp(62px, 15vw, 188px);
   font-weight: 800;
   font-stretch: 125%;
   letter-spacing: -0.05em;
@@ -1086,19 +1086,22 @@ h1 {
   }
   .chip:nth-child(1) {
     left: 30%;
-    top: 13%;
+    top: 76px;
   }
   .chip:nth-child(2) {
     left: 68%;
-    top: 20%;
+    top: 124px;
   }
   .chip:nth-child(3) {
     left: 32%;
-    top: 86%;
+    top: calc(100% - 112px);
   }
   .chip:nth-child(4) {
     left: 68%;
-    top: 92%;
+    top: calc(100% - 62px);
+  }
+  .hero-copy {
+    padding: 170px 20px 160px;
   }
   .chip {
     font-size: 12.5px;
@@ -1111,9 +1114,62 @@ h1 {
   }
 }
 
-@media (max-height: 700px) and (max-width: 820px) {
+@media (max-width: 420px) {
+  .shelf-mock {
+    gap: 8px;
+    padding: 28px 14px;
+  }
+  .file {
+    width: 84px;
+  }
+}
+
+@media (max-height: 760px) and (max-width: 820px) {
+  .story-step {
+    gap: 12px;
+    padding-top: 44px;
+    padding-bottom: 24px;
+  }
+  .story-step h2 {
+    font-size: 32px;
+  }
+  .story-detail {
+    margin-top: 12px;
+    font-size: 15px;
+  }
   .story-visual {
+    transform: translateY(calc(var(--shift, 0) * -90px)) scale(0.64);
+    margin: -40px 0;
+  }
+}
+
+@media (max-height: 600px) and (max-width: 820px) {
+  .story-detail {
     display: none;
+  }
+}
+
+@media (max-height: 500px) {
+  .chip {
+    display: none;
+  }
+  .hero-copy {
+    padding: 70px 24px 40px;
+  }
+  .story-step {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    padding-top: 40px;
+  }
+  .story-step h2 {
+    font-size: 30px;
+  }
+  .story-detail {
+    display: block;
+    font-size: 14px;
+  }
+  .story-visual {
+    transform: translateY(calc(var(--shift, 0) * -60px)) scale(0.62);
+    margin: 0;
   }
 }
 
