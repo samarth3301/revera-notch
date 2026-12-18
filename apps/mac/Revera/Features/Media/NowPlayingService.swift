@@ -103,7 +103,9 @@ final class NowPlayingService {
         idleCountdown?.cancel()
         guard let item else { return isIdle = true }
         guard !item.isPlaying else { return isIdle = false }
-        idleCountdown = Task { [weak self, delay = settings.current.media.hideWhenPausedAfter] in
+        let delay = settings.current.media.hideWhenPausedAfter
+        guard delay > 0 else { return isIdle = true }
+        idleCountdown = Task { [weak self] in
             try? await Task.sleep(for: .seconds(delay))
             if !Task.isCancelled { self?.isIdle = true }
         }

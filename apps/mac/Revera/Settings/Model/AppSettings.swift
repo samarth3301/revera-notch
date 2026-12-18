@@ -51,7 +51,7 @@ struct AppSettings: Codable, Equatable {
         var closedIndicator = ClosedIndicator.bars
         var controls: [MediaControl] = [.previous, .playPause, .next]
         var announceTrackChanges = true
-        var hideWhenPausedAfter = 10.0
+        var hideWhenPausedAfter = 0.0
     }
 
     struct HUD: Codable, Equatable {

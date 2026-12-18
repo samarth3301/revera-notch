@@ -53,7 +53,7 @@ Revera applies it when you save. Keys you leave out use the default, and numbers
 | `closedIndicator` | `"bars"` | `"bars"`, `"remainingTime"`, `"none"` |
 | `controls` | `["previous", "playPause", "next"]` | `"shuffle"`, `"back15"`, `"previous"`, `"playPause"`, `"next"`, `"forward15"`, `"repeat"` |
 | `announceTrackChanges` | `true` | |
-| `hideWhenPausedAfter` | `10` | 0 to 600 seconds |
+| `hideWhenPausedAfter` | `0` | 0 to 600 seconds |
 
 ## hud
 
