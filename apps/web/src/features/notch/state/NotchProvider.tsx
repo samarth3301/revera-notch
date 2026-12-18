@@ -6,18 +6,17 @@ import {
   type ReactNode,
   type RefObject,
   useContext,
-  useEffect,
   useMemo,
   useReducer,
   useRef,
 } from "react";
+import { TRACK } from "@/features/notch/demo-data";
 import {
   INITIAL_STATE,
   type NotchAction,
   type NotchState,
   notchReducer,
 } from "@/features/notch/state/notch-state";
-import { TRACK } from "@/features/scenes/demo-data";
 
 /** Values that change on every frame, kept out of React state. */
 export type NotchClocks = {
@@ -36,8 +35,6 @@ type NotchActions = {
 const NotchStateContext = createContext<NotchState | null>(null);
 const NotchActionsContext = createContext<NotchActions | null>(null);
 
-const VOLUME_VISIBLE_MS = 1800;
-
 export function NotchProvider({ children }: { children: ReactNode }) {
   const [state, dispatch] = useReducer(notchReducer, INITIAL_STATE);
   const notchRef = useRef<HTMLElement>(null);
@@ -46,15 +43,6 @@ export function NotchProvider({ children }: { children: ReactNode }) {
     timerDuration: 0,
     timerRemaining: 0,
   });
-
-  useEffect(() => {
-    if (state.volume === null) return;
-    const timeout = setTimeout(
-      () => dispatch({ type: "hideVolume" }),
-      VOLUME_VISIBLE_MS,
-    );
-    return () => clearTimeout(timeout);
-  }, [state.volume]);
 
   const actions = useMemo(
     () => ({

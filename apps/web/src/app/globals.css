@@ -1,6 +1,2 @@
-@import "../styles/tokens.css";
-@import "../styles/base.css";
-@import "../styles/wallpaper.css";
+@import "../styles/site.css";
 @import "../styles/notch.css";
-@import "../styles/scenes.css";
-@import "../styles/responsive.css";

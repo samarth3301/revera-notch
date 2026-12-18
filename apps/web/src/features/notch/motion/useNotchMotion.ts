@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef } from "react";
+import { TRACK } from "@/features/notch/demo-data";
 import {
   type NotchClocks,
   useNotch,
@@ -7,7 +8,6 @@ import {
   activityOf,
   type NotchState,
 } from "@/features/notch/state/notch-state";
-import { TRACK } from "@/features/scenes/demo-data";
 import { clamp, formatClock, mix } from "@/lib/math";
 import {
   edgePath,
@@ -23,7 +23,6 @@ function gaugeLevel(
   clocks: NotchClocks,
   pageProgress: number,
 ) {
-  if (state.volume !== null) return state.volume / 100;
   if (state.isOpen && state.tab === "home") {
     return clocks.trackPosition / TRACK.duration;
   }

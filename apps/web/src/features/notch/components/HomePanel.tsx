@@ -1,8 +1,7 @@
 import type { CSSProperties } from "react";
 import { Icon } from "@/components/Icon";
+import { AGENDA, TRACK } from "@/features/notch/demo-data";
 import { useNotch } from "@/features/notch/state/NotchProvider";
-import { DAY_AGENDA, EVENING_AGENDA, TRACK } from "@/features/scenes/demo-data";
-import { isEvening, SCENES } from "@/features/scenes/scenes";
 import { Panel } from "./Panel";
 
 export function HomePanel({ isActive }: { isActive: boolean }) {
@@ -55,9 +54,6 @@ function Player() {
 
 function Agenda() {
   const { state, dispatch } = useNotch();
-  const entries = isEvening(SCENES[state.scene].sky)
-    ? EVENING_AGENDA
-    : DAY_AGENDA;
   const hasJoined = state.hasJoinedMeeting;
   return (
     <div className="agenda">
@@ -66,7 +62,7 @@ function Agenda() {
         <b>18</b>
       </div>
       <ul>
-        {entries.map(({ title, when, color, isMeeting }) => (
+        {AGENDA.map(({ title, when, color, isMeeting }) => (
           <li key={title} style={{ "--c": color } as CSSProperties}>
             <div>
               <b>{title}</b>

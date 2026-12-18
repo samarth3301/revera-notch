@@ -21,13 +21,13 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#8fa6de",
+  themeColor: "#ffffff",
   viewportFit: "cover",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={mona.variable} data-scroll-behavior="smooth">
+    <html lang="en" className={mona.variable}>
       <body>{children}</body>
     </html>
   );

@@ -8,11 +8,11 @@ import {
   useRef,
 } from "react";
 import { Icon } from "@/components/Icon";
+import { TRACK } from "@/features/notch/demo-data";
 import { useNotchMotion } from "@/features/notch/motion/useNotchMotion";
 import type { Appearance } from "@/features/notch/state/appearance";
 import { useNotch } from "@/features/notch/state/NotchProvider";
 import { activityOf, type NotchTab } from "@/features/notch/state/notch-state";
-import { TRACK } from "@/features/scenes/demo-data";
 import { Artwork } from "./Artwork";
 import { HomePanel } from "./HomePanel";
 import { ShelfPanel } from "./ShelfPanel";
@@ -44,7 +44,7 @@ const BACKDROPS: Record<Appearance["backdrop"], string> = {
 
 export function Notch() {
   const { state, dispatch, clocks, notchRef } = useNotch();
-  const { appearance, countdown, isOpen, tab, volume } = state;
+  const { appearance, countdown, isOpen, tab } = state;
   const activity = activityOf(state);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const hoverTimeout = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -70,7 +70,7 @@ export function Notch() {
     if (event.pointerType === "touch") return;
     clearTimeout(hoverTimeout.current);
     hoverTimeout.current = setTimeout(
-      () => dispatch({ type: isInside ? "hover" : "leave" }),
+      () => dispatch({ type: isInside ? "open" : "close" }),
       isInside ? OPEN_DELAY_MS : CLOSE_DELAY_MS,
     );
   };
@@ -91,7 +91,7 @@ export function Notch() {
 
   const style = {
     "--tint": appearance.accentHex,
-    "--edge-tint": volume === null ? "var(--tint)" : "#fff",
+    "--edge-tint": "var(--tint)",
     "--edge-w": appearance.edgeThickness,
     "--notch-font": FONTS[appearance.fontDesign],
     "--backdrop": BACKDROPS[appearance.backdrop],
@@ -100,11 +100,10 @@ export function Notch() {
   return (
     <section
       ref={notchRef}
-      className={`notch ${state.isDraggingFile ? "dragging" : ""}`}
+      className="notch"
       aria-label="Interactive notch demo"
       data-activity={activity}
       data-playing={state.isPlaying}
-      data-scene={state.scene}
       data-seek={isOpen && tab === "home" ? "" : undefined}
       style={style}
       onPointerEnter={(event) => onHoverChange(event, true)}
@@ -122,10 +121,7 @@ export function Notch() {
         <div className="closed" aria-hidden="true">
           <span className="wing">
             <i className="art-slot" data-slot="closed" />
-            <Icon
-              className="wing-icon"
-              name={volume === null ? "timer" : volume === 0 ? "mute" : "sound"}
-            />
+            <Icon className="wing-icon" name="timer" />
           </span>
           <span className="wing">
             <i className="bars">
@@ -134,13 +130,7 @@ export function Notch() {
               <b />
               <b />
             </i>
-            {volume !== null ? (
-              <span key="volume" className="wing-text">
-                {volume}%
-              </span>
-            ) : (
-              <span key="timer" className="wing-text countdown" />
-            )}
+            <span className="wing-text countdown" />
           </span>
         </div>
 
