@@ -12,8 +12,9 @@ export type Shape = {
   openness: number;
 };
 
-export const wingWidth = (state: NotchState) =>
-  activityOf(state) === "media" ? 42 : 52;
+const WING_WIDTHS = { media: 42, timer: 52, idle: 0 };
+
+export const wingWidth = (state: NotchState) => WING_WIDTHS[activityOf(state)];
 
 export function targetShape(state: NotchState): Shape {
   const available = document.documentElement.clientWidth;

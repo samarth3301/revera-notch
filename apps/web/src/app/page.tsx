@@ -39,7 +39,9 @@ export default function Home() {
             Your MacBook&apos;s notch, put to work. Music, meetings, files and
             timers, one hover away.
           </p>
-          <p className="hint">Hover or tap the notch at the top of this page.</p>
+          <p className="hint">
+            Hover or tap the notch at the top of this page.
+          </p>
         </header>
 
         <section aria-labelledby="features">

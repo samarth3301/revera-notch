@@ -4,7 +4,7 @@ import {
 } from "@/features/notch/state/appearance";
 
 export type NotchTab = "home" | "shelf" | "timer";
-export type Activity = "media" | "timer";
+export type Activity = "media" | "timer" | "idle";
 
 export type NotchState = {
   isOpen: boolean;
@@ -38,7 +38,8 @@ export type NotchAction =
   | { type: "joinMeeting" };
 
 export function activityOf(state: NotchState): Activity {
-  return state.countdown ? "timer" : "media";
+  if (state.countdown) return "timer";
+  return state.isPlaying ? "media" : "idle";
 }
 
 export function notchReducer(
