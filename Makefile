@@ -24,10 +24,11 @@ install: build ## Build the app and put it in Applications
 dmg: ## Build a universal Release app and package it as Revera.dmg
 	$(XCODEBUILD) -configuration Release ARCHS="arm64 x86_64" ONLY_ACTIVE_ARCH=NO build
 	rm -rf $(MAC)/build/dmg $(MAC)/build/Revera.dmg
-	mkdir -p $(MAC)/build/dmg
+	mkdir -p $(MAC)/build/dmg/.background
 	cp -R $(APP) $(MAC)/build/dmg/
+	cp $(MAC)/branding/dmg-background.tiff $(MAC)/build/dmg/.background/background.tiff
 	ln -s /Applications $(MAC)/build/dmg/Applications
-	hdiutil create -volname Revera -srcfolder $(MAC)/build/dmg -fs HFS+ -format ULMO -ov $(MAC)/build/Revera.dmg
+	sh $(MAC)/branding/make-dmg.sh $(MAC)/build/dmg $(MAC)/build/Revera.dmg
 	cp $(MAC)/build/Revera.dmg $(WEB)/public/Revera.dmg
 
 web: ## Run the website at localhost:3000
