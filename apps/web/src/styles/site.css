@@ -1056,6 +1056,16 @@ h1 {
       #fff 0%,
       rgb(255 255 255 / 0) 62%
     ),
+    radial-gradient(
+      circle,
+      rgb(255 255 255 / 0.22) 0 2.5px,
+      transparent 3px
+    ) 0 0 / 14px 14px,
+    radial-gradient(
+      circle,
+      rgb(255 255 255 / 0.14) 0 2.5px,
+      transparent 3px
+    ) 7px 7px / 14px 14px,
     linear-gradient(
       180deg,
       rgb(255 255 255 / 0.26) 10%,
@@ -1067,6 +1077,19 @@ h1 {
   user-select: none;
   cursor: default;
   transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: footer-dots 2.4s linear infinite;
+}
+
+@keyframes footer-dots {
+  to {
+    background-position: 0 0, 14px 14px, 21px -7px, 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-mark {
+    animation: none;
+  }
 }
 
 .footer-mark:hover {
