@@ -3,20 +3,12 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { Hero } from "@/features/hero/Hero";
 import { Notch } from "@/features/notch/components/Notch";
 import { NotchProvider } from "@/features/notch/state/NotchProvider";
-import { NotchStory } from "@/features/story/NotchStory";
+import { FeatureShowcase } from "@/features/showcase/FeatureShowcase";
 import { DOWNLOAD_URL, REPOSITORY_URL } from "@/lib/links";
 
 const BUILD_COMMANDS = `git clone ${REPOSITORY_URL}.git
 cd revera-notch
 make install`;
-
-const SETTINGS_EXAMPLE = `{
-  "appearance": {
-    "accentHex": "#FFC861",
-    "openWidth": 640,
-    "motion": "smooth"
-  }
-}`;
 
 export default function Home() {
   return (
@@ -27,21 +19,7 @@ export default function Home() {
       <Notch />
       <main id="top">
         <Hero />
-        <NotchStory />
-
-        <section className="customize" aria-labelledby="customize">
-          <div className="customize-copy">
-            <h2 id="customize">Make it look like yours.</h2>
-            <p>
-              Colors, size, motion, which tabs appear and what they show. Change
-              it in Settings, or edit one JSON file and watch the notch update
-              as you save.
-            </p>
-          </div>
-          <pre className="code">
-            <code>{SETTINGS_EXAMPLE}</code>
-          </pre>
-        </section>
+        <FeatureShowcase />
 
         <section
           id="install"

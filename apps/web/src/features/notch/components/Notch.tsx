@@ -60,8 +60,18 @@ export function Notch() {
       }
     };
     document.addEventListener("pointerdown", closeOnTouchOutside);
+
+    let last = window.scrollY;
+    const closeOnScrollDown = () => {
+      const y = window.scrollY;
+      if (y > last + 4) dispatch({ type: "close" });
+      last = y;
+    };
+    window.addEventListener("scroll", closeOnScrollDown, { passive: true });
+
     return () => {
       document.removeEventListener("pointerdown", closeOnTouchOutside);
+      window.removeEventListener("scroll", closeOnScrollDown);
       clearTimeout(hoverTimeout.current);
     };
   }, [dispatch, notchRef]);

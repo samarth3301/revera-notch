@@ -58,7 +58,7 @@ export function Hero() {
             How to install
           </a>
         </div>
-        <p className="hint">Hover the notch, or scroll to open it.</p>
+        <p className="hint">Hover or tap the notch to open it.</p>
       </div>
     </header>
   );

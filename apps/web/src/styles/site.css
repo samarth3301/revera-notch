@@ -978,16 +978,17 @@ h1 {
 
 .footer-top {
   display: flex;
-  justify-content: space-between;
-  gap: 48px;
-  flex-wrap: wrap;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 28px;
   max-width: 1180px;
   margin: 0 auto;
 }
 
 .footer-pitch {
   margin: 0;
-  max-width: 18em;
+  max-width: 20em;
   font-size: clamp(26px, 3vw, 36px);
   font-weight: 700;
   font-stretch: 112%;
@@ -1038,18 +1039,38 @@ h1 {
 }
 
 .footer-mark {
-  margin: 48px 0 -0.2em;
+  --mx: 50%;
+  --my: -30%;
+  margin: 56px 0 0;
+  padding-bottom: 0.08em;
   text-align: center;
-  font-size: clamp(90px, 23vw, 360px);
+  white-space: nowrap;
+  font-size: clamp(64px, 25vw, 340px);
   font-weight: 800;
   font-stretch: 125%;
   letter-spacing: -0.06em;
-  line-height: 0.8;
-  background: linear-gradient(180deg, #fff 10%, rgb(255 255 255 / 0.04) 95%);
+  line-height: 0.82;
+  background:
+    radial-gradient(
+      clamp(180px, 22vw, 340px) circle at var(--mx) var(--my),
+      #fff 0%,
+      rgb(255 255 255 / 0) 62%
+    ),
+    linear-gradient(
+      180deg,
+      rgb(255 255 255 / 0.26) 10%,
+      rgb(255 255 255 / 0.08) 95%
+    );
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
   user-select: none;
+  cursor: default;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.footer-mark:hover {
+  transform: scale(1.012);
 }
 
 .footer-bottom {
@@ -1193,5 +1214,114 @@ h1 {
   .bars b {
     animation: none;
     transform: scaleY(0.6);
+  }
+}
+
+.features {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: clamp(56px, 9vw, 120px) clamp(24px, 6vw, 48px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: clamp(26px, 4vw, 40px);
+}
+
+.features-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.features-eyebrow {
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: color 0.3s ease;
+}
+
+.features-copy h2 {
+  margin: 0;
+  font-size: clamp(32px, 5vw, 54px);
+  letter-spacing: -0.03em;
+  line-height: 1.04;
+}
+
+.features-copy > p {
+  margin: 0;
+  max-width: 48ch;
+  color: var(--soft);
+  font-size: 18px;
+}
+
+.features-hint {
+  font-size: 15px;
+  color: rgb(0 0 0 / 0.4);
+}
+
+.features-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  max-width: 560px;
+}
+
+.feature-chip {
+  appearance: none;
+  cursor: pointer;
+  padding: 12px 18px;
+  border-radius: 14px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  transition:
+    transform 0.18s ease,
+    border-color 0.18s ease,
+    background 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.feature-chip:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--accent) 60%, var(--line));
+}
+
+.feature-chip[data-active="true"] {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, var(--card));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 22px;
+  align-items: center;
+}
+
+.footer-nav a {
+  color: rgb(255 255 255 / 0.66);
+  font-size: 15px;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.footer-nav a:hover {
+  color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .feature-chip,
+  .features-eyebrow {
+    transition: none;
   }
 }
