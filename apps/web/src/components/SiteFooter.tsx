@@ -5,6 +5,8 @@ const LINKS = [
   { label: "Download", href: DOWNLOAD_URL },
   { label: "Changelog", href: "/changelog" },
   { label: "Source", href: REPOSITORY_URL },
+  { label: "Privacy", href: "/privacy" },
+  { label: "Terms", href: "/terms" },
   { label: "License", href: `${REPOSITORY_URL}/blob/main/LICENSE` },
 ];
 

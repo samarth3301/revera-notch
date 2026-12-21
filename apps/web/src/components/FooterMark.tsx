@@ -7,7 +7,14 @@ const RADIUS = 2.6;
 const REACH = 140;
 const PUSH = 26;
 
-type Dot = { x: number; y: number; ox: number; oy: number; vx: number; vy: number };
+type Dot = {
+  x: number;
+  y: number;
+  ox: number;
+  oy: number;
+  vx: number;
+  vy: number;
+};
 
 export function FooterMark() {
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -58,7 +65,9 @@ export function FooterMark() {
       dots = [];
       for (let y = GAP / 2; y < mask.height; y += GAP) {
         for (let x = GAP / 2; x < mask.width; x += GAP) {
-          if (pixels[(Math.floor(y) * mask.width + Math.floor(x)) * 4 + 3] > 128) {
+          if (
+            pixels[(Math.floor(y) * mask.width + Math.floor(x)) * 4 + 3] > 128
+          ) {
             dots.push({ x, y, ox: x, oy: y, vx: 0, vy: 0 });
           }
         }

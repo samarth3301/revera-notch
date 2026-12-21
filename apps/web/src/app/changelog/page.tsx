@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { SiteFooter } from "@/components/SiteFooter";
-import { DOWNLOAD_URL } from "@/lib/links";
+import { SiteHeader } from "@/components/SiteHeader";
 import { type Release, Timeline } from "./Timeline";
 import "@/styles/changelog.css";
 
@@ -81,15 +81,7 @@ const RELEASES: Release[] = [
 export default function Changelog() {
   return (
     <>
-      <header className="changelog-nav">
-        <a className="wordmark" href="/">
-          <i />
-          Revera
-        </a>
-        <a className="button" href={DOWNLOAD_URL} download>
-          Download
-        </a>
-      </header>
+      <SiteHeader current="/changelog" />
 
       <main className="changelog">
         <section className="changelog-hero">
