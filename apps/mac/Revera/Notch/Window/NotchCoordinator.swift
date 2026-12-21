@@ -23,6 +23,9 @@ final class NotchCoordinator {
         for name in [NSWorkspace.activeSpaceDidChangeNotification, NSWorkspace.didActivateApplicationNotification] {
             observe(name, in: workspace) { $0.updateFullscreen() }
         }
+        observe(NSWorkspace.activeSpaceDidChangeNotification, in: workspace) { coordinator in
+            coordinator.controllers.values.forEach { $0.repin() }
+        }
     }
 
     func applySettings() {

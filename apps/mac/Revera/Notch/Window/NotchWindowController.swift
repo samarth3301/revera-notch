@@ -13,6 +13,8 @@ final class NotchWindowController {
 
     private let app: AppContext
     private let panel: NotchPanel
+    /// Only a real notch gets a private Space; it belongs to one display and cannot follow the panel.
+    private let space: NotchSpace?
     private var screenFrame = CGRect.zero
     private var swipe = SwipeRecognizer()
     private var isPointerInside = false
@@ -28,8 +30,16 @@ final class NotchWindowController {
         let metrics = NotchMetrics(screen: screen, simulatedWidth: app.settings.current.appearance.simulatedNotchWidth)
         model = NotchModel(metrics: metrics, app: app)
         panel = NotchPanel(content: NotchView(model: model).services(from: app))
+        space = metrics.isHardware ? NotchSpace() : nil
         place(on: screen)
         panel.orderFrontRegardless()
+        space?.take(panel)
+    }
+
+    /// A Space change and any order-front put the panel back on the active desktop; re-weld it.
+    func repin() {
+        panel.orderFrontRegardless()
+        space?.stick()
     }
 
     func tearDown() {
@@ -57,6 +67,7 @@ final class NotchWindowController {
         hasPointerVisited = isPointerInside
         model.open(tab)
         panel.orderFrontRegardless()
+        space?.stick()
         startTracking()
     }
 
