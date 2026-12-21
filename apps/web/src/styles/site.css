@@ -1053,7 +1053,7 @@ h1 {
   font-stretch: 125%;
   letter-spacing: -0.06em;
   line-height: 0.82;
-  color: rgb(255 255 255 / 0.04);
+  color: transparent;
   user-select: none;
   cursor: default;
 }

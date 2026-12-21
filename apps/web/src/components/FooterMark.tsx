@@ -51,14 +51,30 @@ export function FooterMark() {
       mask.height = Math.ceil(box.height);
       const m = mask.getContext("2d", { willReadFrequently: true });
       if (!m) return;
-      m.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
-      m.fontStretch = "expanded";
-      m.letterSpacing = style.letterSpacing;
-      const metrics = m.measureText(text.textContent ?? "");
+      const label = text.textContent ?? "";
+      let size = Number.parseFloat(style.fontSize);
+      const setFont = () => {
+        m.font = `${style.fontWeight} ${size}px ${style.fontFamily}`;
+        m.fontStretch = "expanded";
+        m.letterSpacing = `${size * -0.06}px`;
+      };
+      setFont();
+      const width = m.measureText(label).width;
+      if (width > ink.width) {
+        size *= ink.width / width;
+        setFont();
+      }
+      const metrics = m.measureText(label);
+      const inkHeight =
+        metrics.actualBoundingBoxAscent + metrics.actualBoundingBoxDescent;
+      m.textAlign = "center";
       m.fillText(
-        text.textContent ?? "",
-        ink.left - box.left,
-        ink.top - box.top + metrics.fontBoundingBoxAscent,
+        label,
+        ink.left - box.left + ink.width / 2,
+        ink.top -
+          box.top +
+          (ink.height - inkHeight) / 2 +
+          metrics.actualBoundingBoxAscent,
       );
       const pixels = m.getImageData(0, 0, mask.width, mask.height).data;
 

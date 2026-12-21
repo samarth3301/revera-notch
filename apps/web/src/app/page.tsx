@@ -1,6 +1,7 @@
 import { CopyButton } from "@/components/CopyButton";
 import { SiteFooter } from "@/components/SiteFooter";
 import { Hero } from "@/features/hero/Hero";
+import { Faq, Highlights } from "@/features/landing/Sections";
 import { Notch } from "@/features/notch/components/Notch";
 import { NotchProvider } from "@/features/notch/state/NotchProvider";
 import { FeatureShowcase } from "@/features/showcase/FeatureShowcase";
@@ -22,6 +23,11 @@ export default function Home() {
       <Notch />
       <main id="top">
         <Hero />
+        <Highlights />
+        <div className="section-head">
+          <span className="section-eyebrow">Features</span>
+          <h2>Everything, in one hover.</h2>
+        </div>
         <FeatureShowcase />
 
         <section
@@ -29,6 +35,7 @@ export default function Home() {
           className="install"
           aria-labelledby="install-title"
         >
+          <span className="section-eyebrow">Install</span>
           <h2 id="install-title">Get Revera</h2>
           <p className="install-lede">
             Free and open source. Works on macOS 15 or later, on Apple silicon
@@ -94,6 +101,7 @@ export default function Home() {
             </div>
           </details>
         </section>
+        <Faq />
       </main>
       <SiteFooter />
     </NotchProvider>

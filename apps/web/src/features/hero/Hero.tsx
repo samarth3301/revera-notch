@@ -45,6 +45,11 @@ export function Hero() {
         </span>
       ))}
       <div className="hero-copy">
+        <a className="hero-badge" href="/changelog">
+          <b>New</b>
+          v0.3.0 pins the notch in every Space
+          <span aria-hidden="true">→</span>
+        </a>
         <h1>Revera</h1>
         <p className="lede">
           The notch on your MacBook is dead space. Revera turns it into the most
@@ -58,7 +63,15 @@ export function Hero() {
             How to install
           </a>
         </div>
-        <p className="hint">Hover or tap the notch to open it.</p>
+        <ul className="hero-meta">
+          <li>Free and open source</li>
+          <li>macOS 15 or later</li>
+          <li>Apple silicon and Intel</li>
+        </ul>
+        <p className="hint">
+          <span className="hint-dot" aria-hidden="true" />
+          Hover or tap the notch above to open it.
+        </p>
       </div>
     </header>
   );
