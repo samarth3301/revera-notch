@@ -1038,10 +1038,13 @@ h1 {
   background-size: 100% 1.5px;
 }
 
+.footer-mark-wrap {
+  position: relative;
+  margin-top: 56px;
+}
+
 .footer-mark {
-  --mx: 50%;
-  --my: -30%;
-  margin: 56px 0 0;
+  margin: 0;
   padding-bottom: 0.08em;
   text-align: center;
   white-space: nowrap;
@@ -1050,50 +1053,15 @@ h1 {
   font-stretch: 125%;
   letter-spacing: -0.06em;
   line-height: 0.82;
-  background:
-    radial-gradient(
-      clamp(180px, 22vw, 340px) circle at var(--mx) var(--my),
-      #fff 0%,
-      rgb(255 255 255 / 0) 62%
-    ),
-    radial-gradient(
-      circle,
-      rgb(255 255 255 / 0.22) 0 2.5px,
-      transparent 3px
-    ) 0 0 / 14px 14px,
-    radial-gradient(
-      circle,
-      rgb(255 255 255 / 0.14) 0 2.5px,
-      transparent 3px
-    ) 7px 7px / 14px 14px,
-    linear-gradient(
-      180deg,
-      rgb(255 255 255 / 0.26) 10%,
-      rgb(255 255 255 / 0.08) 95%
-    );
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
+  color: rgb(255 255 255 / 0.04);
   user-select: none;
   cursor: default;
-  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-  animation: footer-dots 2.4s linear infinite;
 }
 
-@keyframes footer-dots {
-  to {
-    background-position: 0 0, 14px 14px, 21px -7px, 0 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .footer-mark {
-    animation: none;
-  }
-}
-
-.footer-mark:hover {
-  transform: scale(1.012);
+.footer-mark-dots {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
 }
 
 .footer-bottom {
