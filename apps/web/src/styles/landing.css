@@ -855,3 +855,74 @@ html:has(.pl) body {
     transition-duration: 0.01ms !important;
   }
 }
+
+.pl-logo {
+  margin-bottom: 28px;
+  filter: drop-shadow(0 18px 30px rgb(70 40 130 / 0.3));
+  animation: pl-rise 0.8s var(--bounce) both;
+}
+
+html:has(.pl) .notch {
+  --tint: #c9b6ff;
+}
+
+html:has(.pl) .notch-body {
+  filter: drop-shadow(0 10px 22px rgb(70 40 130 / 0.35));
+}
+
+.greeter {
+  position: fixed;
+  top: 52px;
+  left: 50%;
+  z-index: 19;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 8px 16px 8px 8px;
+  translate: -50% 0;
+  border-radius: 999px;
+  background: #fff;
+  color: #2b2140;
+  font-size: 14px;
+  font-weight: 650;
+  white-space: nowrap;
+  box-shadow:
+    inset -3px -3px 7px rgb(0 0 0 / 0.08),
+    inset 3px 3px 7px rgb(255 255 255 / 0.8),
+    0 10px 24px -8px rgb(70 40 130 / 0.4);
+  pointer-events: none;
+  animation: greeter-in 0.6s cubic-bezier(0.22, 1.2, 0.36, 1) 0.9s both;
+  transition:
+    opacity 0.3s ease,
+    translate 0.3s ease;
+}
+
+.greeter::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  translate: -50% 0;
+  rotate: 45deg;
+  border-radius: 3px;
+  background: #fff;
+}
+
+.greeter img {
+  border-radius: 6px;
+}
+
+.greeter[data-hidden="true"] {
+  opacity: 0;
+  translate: -50% -8px;
+}
+
+@keyframes greeter-in {
+  from {
+    opacity: 0;
+    translate: -50% -10px;
+  }
+}

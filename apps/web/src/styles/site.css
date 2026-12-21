@@ -661,3 +661,13 @@ h1 {
     display: none;
   }
 }
+
+.site-header a.wordmark img {
+  border-radius: 8px;
+}
+
+.footer-logo {
+  display: block;
+  margin: 0 auto 20px;
+  filter: drop-shadow(0 12px 24px rgb(200 160 255 / 0.35));
+}

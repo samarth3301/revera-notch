@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { DOWNLOAD_URL, REPOSITORY_URL } from "@/lib/links";
 import { FooterMark } from "./FooterMark";
 
@@ -20,6 +21,13 @@ export function SiteFooter() {
         <i />
       </a>
       <div className="footer-top">
+        <Image
+          className="footer-logo"
+          src="/logo.png"
+          alt="Revera"
+          width={64}
+          height={64}
+        />
         <p className="footer-pitch">
           Made for the notch on your Mac.
           <span>Free, open source, and yours to change.</span>

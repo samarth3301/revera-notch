@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { DOWNLOAD_URL } from "@/lib/links";
 
 const NAV = [
@@ -10,7 +11,7 @@ export function SiteHeader({ current }: { current?: string }) {
   return (
     <header className="site-header">
       <a className="wordmark" href="/">
-        <i />
+        <Image src="/logo.png" alt="" width={30} height={30} />
         Revera
       </a>
       <nav aria-label="Main">

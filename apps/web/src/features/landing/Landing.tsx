@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { CSSProperties } from "react";
 import { CopyButton } from "@/components/CopyButton";
 import { FeaturePreview } from "@/features/showcase/FeaturePreview";
@@ -61,6 +62,13 @@ const CHAT = [
 export function LandingHero() {
   return (
     <header className="pl-hero">
+      <Image
+        className="pl-logo"
+        src="/logo.png"
+        alt="Revera"
+        width={112}
+        height={112}
+      />
       <h1 aria-label="Your notch has things to say.">
         {HEADLINE.map((word, index) => (
           <span
