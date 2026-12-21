@@ -10,11 +10,11 @@ const QUARANTINE_FIX =
   "xattr -dr com.apple.quarantine /Applications/Revera.app";
 
 const STICKERS: Record<string, { color: string; tilt: string }> = {
-  music: { color: "#FFD84D", tilt: "-2deg" },
-  calendar: { color: "#8CCBFF", tilt: "1.5deg" },
+  music: { color: "#FFD84D", tilt: "-0.6deg" },
+  calendar: { color: "#8CCBFF", tilt: "0.8deg" },
   shelf: { color: "#7BE0A6", tilt: "-1deg" },
-  timer: { color: "#FF9F43", tilt: "2deg" },
-  battery: { color: "#FFFFFF", tilt: "-1.5deg" },
+  timer: { color: "#FF9F43", tilt: "0.6deg" },
+  battery: { color: "#FFFFFF", tilt: "-0.8deg" },
   mirror: { color: "#C7B2FF", tilt: "1deg" },
 };
 
