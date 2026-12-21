@@ -1,33 +1,12 @@
 "use client";
 
 import { type CSSProperties, useState } from "react";
-import { useNotch } from "@/features/notch/state/NotchProvider";
-import type { NotchTab } from "@/features/notch/state/notch-state";
 import { STORY_FEATURES } from "@/features/story/story-features";
-
-const TAB_FOR: Record<string, NotchTab | undefined> = {
-  music: "home",
-  calendar: "home",
-  shelf: "shelf",
-  timer: "timer",
-};
+import { FeaturePreview } from "./FeaturePreview";
 
 export function FeatureShowcase() {
   const [active, setActive] = useState(0);
-  const { dispatch, startTimer } = useNotch();
   const feature = STORY_FEATURES[active];
-
-  const pick = (index: number) => {
-    setActive(index);
-    const picked = STORY_FEATURES[index];
-    const tab = TAB_FOR[picked.id];
-    if (!tab) {
-      dispatch({ type: "close" });
-      return;
-    }
-    dispatch({ type: "open", tab });
-    if (picked.id === "timer") startTimer(25);
-  };
 
   return (
     <section
@@ -40,8 +19,10 @@ export function FeatureShowcase() {
         <span className="features-eyebrow">{feature.name}</span>
         <h2 id="features-title">{feature.title}</h2>
         <p>{feature.detail}</p>
-        <p className="features-hint">Pick one to open it in the notch above.</p>
       </div>
+
+      <FeaturePreview feature={feature} />
+
       <div
         className="features-list"
         role="tablist"
@@ -56,7 +37,7 @@ export function FeatureShowcase() {
             className="feature-chip"
             data-active={index === active}
             style={{ "--accent": item.accent } as CSSProperties}
-            onClick={() => pick(index)}
+            onClick={() => setActive(index)}
           >
             {item.name}
           </button>
