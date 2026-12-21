@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Revera app icon: a Liquid-Glass squircle carrying the brand notch motif."""
+"""Revera app icon: a true notch on liquid glass, lit by its signature edge gauge."""
 import math, sys
 from PIL import Image, ImageDraw, ImageFilter, ImageChops
 
@@ -17,9 +17,10 @@ def squircle(cx, cy, hw, hh, n=5.0, steps=720):
     for i in range(steps):
         th = 2 * math.pi * i / steps
         c, s = math.cos(th), math.sin(th)
-        x = cx + hw * math.copysign(abs(c) ** (2.0 / n), c)
-        y = cy + hh * math.copysign(abs(s) ** (2.0 / n), s)
-        pts.append((x, y))
+        pts.append((
+            cx + hw * math.copysign(abs(c) ** (2.0 / n), c),
+            cy + hh * math.copysign(abs(s) ** (2.0 / n), s),
+        ))
     return pts
 
 
@@ -29,17 +30,16 @@ def vgrad(size, top, bottom, box):
     x0, y0, x1, y1 = box
     h = max(1, y1 - y0)
     for y in range(int(y0), int(y1)):
-        t = (y - y0) / h
-        d.line([(x0, y), (x1, y)], fill=lerp(top, bottom, t))
+        d.line([(x0, y), (x1, y)], fill=lerp(top, bottom, (y - y0) / h))
     return g
 
 
-def radial_glow(size, center, radius, color):
+def bloom(size, center, radius, color, strength=255):
     g = Image.new("L", size, 0)
-    d = ImageDraw.Draw(g)
-    cx, cy = center
-    d.ellipse([cx - radius, cy - radius, cx + radius, cy + radius], fill=255)
-    g = g.filter(ImageFilter.GaussianBlur(radius * 0.45))
+    ImageDraw.Draw(g).ellipse(
+        [center[0] - radius, center[1] - radius, center[0] + radius, center[1] + radius],
+        fill=strength)
+    g = g.filter(ImageFilter.GaussianBlur(radius * 0.5))
     layer = Image.new("RGBA", size, color + (0,))
     layer.putalpha(g)
     return layer
@@ -47,80 +47,95 @@ def radial_glow(size, center, radius, color):
 
 img = Image.new("RGBA", (S, S), (0, 0, 0, 0))
 
-# Body geometry: centered squircle, lifted slightly to seat a soft shadow.
 margin = int(S * 0.085)
 cx = S / 2
-cy = S / 2 - int(S * 0.012)
+cy = S / 2
 hw = (S / 2) - margin
 hh = hw
 body = squircle(cx, cy, hw, hh)
+box = (cx - hw, cy - hh, cx + hw, cy + hh)
 
 mask = Image.new("L", (S, S), 0)
 ImageDraw.Draw(mask).polygon(body, fill=255)
 
-# Base vertical gradient: pale sky -> brand blue -> deep indigo.
-box = (cx - hw, cy - hh, cx + hw, cy + hh)
-base = vgrad((S, S), (200, 227, 255), (58, 74, 214), box).convert("RGBA")
-
-# Warm amber bloom in the lower corner ties the icon to the brand accent.
-base.alpha_composite(radial_glow((S, S), (cx + hw * 0.55, cy + hh * 0.72), hw * 0.8, (255, 200, 97)))
-# Cyan highlight bloom upper-left for glass depth.
-base.alpha_composite(radial_glow((S, S), (cx - hw * 0.5, cy - hh * 0.55), hw * 0.75, (170, 240, 255)))
+# Deep glass base, lit by three coloured blooms for a liquid-glass depth.
+base = vgrad((S, S), (40, 30, 86), (9, 8, 20), box).convert("RGBA")
+base.alpha_composite(bloom((S, S), (cx - hw * 0.5, cy - hh * 0.55), hw * 0.95, (150, 110, 255)))
+base.alpha_composite(bloom((S, S), (cx + hw * 0.62, cy + hh * 0.08), hw * 0.8, (90, 200, 255)))
+base.alpha_composite(bloom((S, S), (cx + hw * 0.05, cy + hh * 0.72), hw * 1.0, (255, 190, 110)))
 
 glass = Image.new("RGBA", (S, S), (0, 0, 0, 0))
 glass.paste(base, (0, 0), mask)
 
-# Top glossy sheen: bright, soft, clipped to the upper third.
+# Top sheen for the glass.
 sheen = Image.new("L", (S, S), 0)
 ImageDraw.Draw(sheen).ellipse(
-    [cx - hw * 1.1, cy - hh * 1.35, cx + hw * 1.1, cy - hh * 0.05], fill=120)
-sheen = sheen.filter(ImageFilter.GaussianBlur(S * 0.02))
-sheen = ImageChops.multiply(sheen, mask)
+    [cx - hw * 1.1, cy - hh * 1.5, cx + hw * 1.1, cy - hh * 0.15], fill=90)
+sheen = ImageChops.multiply(sheen.filter(ImageFilter.GaussianBlur(S * 0.02)), mask)
 white = Image.new("RGBA", (S, S), (255, 255, 255, 0))
 white.putalpha(sheen)
 glass.alpha_composite(white)
 
-# Rim light: a bright hairline along the top edge, dark along the bottom.
+# The notch: black, hanging from the top edge, rounded only at the bottom.
+nhw = hw * 0.46
+ntop = cy - hh - S * 0.05
+nbottom = cy - hh + hh * 0.52
+nrad = S * 0.055
+notch = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+ImageDraw.Draw(notch).rounded_rectangle(
+    [cx - nhw, ntop, cx + nhw, nbottom], radius=nrad, fill=(8, 9, 13, 255))
+notch_clipped = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+notch_clipped.paste(notch, (0, 0), mask)
+# Soft inner sheen on the notch glass.
+ns = Image.new("L", (S, S), 0)
+ImageDraw.Draw(ns).rounded_rectangle(
+    [cx - nhw, ntop, cx + nhw, nbottom - hh * 0.3], radius=nrad, fill=60)
+ns = ImageChops.multiply(ns.filter(ImageFilter.GaussianBlur(S * 0.01)), mask)
+nsheen = Image.new("RGBA", (S, S), (120, 140, 210, 0))
+nsheen.putalpha(ns)
+notch_clipped.alpha_composite(nsheen)
+glass.alpha_composite(notch_clipped)
+
+# Signature edge gauge: a glowing line hugging the notch's bottom edge.
+gy = nbottom + S * 0.022
+gx0, gx1 = cx - nhw * 0.82, cx + nhw * 0.82
+fill = 0.66
+gxfill = gx0 + (gx1 - gx0) * fill
+thick = S * 0.024
+
+strip = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+sd = ImageDraw.Draw(strip)
+sd.rounded_rectangle([gx0, gy - thick / 2, gx1, gy + thick / 2], radius=thick / 2,
+                     fill=(255, 255, 255, 36))
+grad = Image.new("RGB", (S, 1))
+for x in range(S):
+    t = (x - gx0) / max(1, gxfill - gx0)
+    t = min(max(t, 0), 1)
+    grad.putpixel((x, 0), lerp((255, 190, 97), (124, 196, 255), t) if t < 1 else (124, 196, 255))
+grad = grad.resize((S, S))
+fillmask = Image.new("L", (S, S), 0)
+ImageDraw.Draw(fillmask).rounded_rectangle(
+    [gx0, gy - thick / 2, gxfill, gy + thick / 2], radius=thick / 2, fill=255)
+strip.paste(grad, (0, 0), fillmask)
+
+glow = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+gd = ImageDraw.Draw(glow)
+gd.rounded_rectangle([gx0, gy - thick / 2, gxfill, gy + thick / 2], radius=thick / 2,
+                     fill=(255, 196, 120, 255))
+glow = glow.filter(ImageFilter.GaussianBlur(S * 0.028))
+glass.alpha_composite(glow)
+glass.alpha_composite(glow)
+glass.alpha_composite(strip)
+
+# Rim light: bright top edge, dark bottom edge.
 rim = Image.new("RGBA", (S, S), (0, 0, 0, 0))
 rd = ImageDraw.Draw(rim)
-rd.line(body, fill=(255, 255, 255, 150), width=max(2, int(S * 0.0045)), joint="curve")
-inner = squircle(cx, cy + S * 0.01, hw * 0.99, hh * 0.99)
-rd.line(inner, fill=(20, 30, 90, 90), width=max(2, int(S * 0.0035)), joint="curve")
+rd.line(body, fill=(255, 255, 255, 150), width=max(2, int(S * 0.004)), joint="curve")
+rd.line(squircle(cx, cy + S * 0.012, hw * 0.992, hh * 0.992),
+        fill=(10, 8, 24, 110), width=max(2, int(S * 0.0035)), joint="curve")
 rim_clip = Image.new("RGBA", (S, S), (0, 0, 0, 0))
 rim_clip.paste(rim, (0, 0), mask)
 glass.alpha_composite(rim_clip)
-
-# The notch: the brand mark. A wide, shallow black pill high on the face, amber hairline.
-nw = hw * 0.56
-nh = hh * 0.205
-nx = cx
-ny = cy - hh * 0.56
-notch_box = squircle(nx, ny, nw, nh, n=3.6)
-
-glow = Image.new("L", (S, S), 0)
-ImageDraw.Draw(glow).polygon(squircle(nx, ny, nw * 1.02, nh * 1.04, n=3.6), fill=255)
-glow = glow.filter(ImageFilter.GaussianBlur(S * 0.004))
-amber = Image.new("RGBA", (S, S), (255, 200, 97, 0))
-amber.putalpha(glow)
-amber_clip = Image.new("RGBA", (S, S), (0, 0, 0, 0))
-amber_clip.paste(amber, (0, 0), mask)
-glass.alpha_composite(amber_clip)
-
-notch = Image.new("RGBA", (S, S), (0, 0, 0, 0))
-nd = ImageDraw.Draw(notch)
-nd.polygon(notch_box, fill=(12, 14, 20, 255))
-# Dark glass top sheen on the pill.
-nsheen = Image.new("L", (S, S), 0)
-ImageDraw.Draw(nsheen).ellipse(
-    [nx - nw, ny - nh * 1.4, nx + nw, ny + nh * 0.1], fill=90)
-nsheen = nsheen.filter(ImageFilter.GaussianBlur(S * 0.01))
-pill_mask = Image.new("L", (S, S), 0)
-ImageDraw.Draw(pill_mask).polygon(notch_box, fill=255)
-nsheen = ImageChops.multiply(nsheen, pill_mask)
-nwhite = Image.new("RGBA", (S, S), (150, 190, 255, 0))
-nwhite.putalpha(nsheen)
-notch.alpha_composite(nwhite)
-glass.alpha_composite(notch)
 
 img.alpha_composite(glass)
 img = img.resize((1024, 1024), Image.LANCZOS)
