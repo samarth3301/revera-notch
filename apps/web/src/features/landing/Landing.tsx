@@ -18,6 +18,8 @@ const STICKERS: Record<string, { color: string; tilt: string }> = {
   mirror: { color: "#C7B2FF", tilt: "1deg" },
 };
 
+const HEADLINE = ["Your", "notch", "has", "things", "to", "say."];
+
 const STEPS = [
   {
     title: "Download it",
@@ -59,10 +61,16 @@ const CHAT = [
 export function LandingHero() {
   return (
     <header className="pl-hero">
-      <h1>
-        Your notch
-        <br />
-        has things to say.
+      <h1 aria-label="Your notch has things to say.">
+        {HEADLINE.map((word, index) => (
+          <span
+            key={word}
+            aria-hidden="true"
+            style={{ "--i": index } as CSSProperties}
+          >
+            {word}
+          </span>
+        ))}
       </h1>
       <p className="pl-lede">
         Revera turns that black bar on your MacBook into music, meetings, files
@@ -101,6 +109,7 @@ export function Stickers() {
             <article
               key={feature.id}
               className="pl-sticker"
+              data-reveal
               data-feature={feature.id}
               style={{ "--bg": color, "--tilt": tilt } as CSSProperties}
             >
@@ -144,7 +153,7 @@ export function Install() {
       </h2>
       <ol className="pl-steps">
         {STEPS.map(({ title, body }) => (
-          <li key={title}>
+          <li key={title} data-reveal>
             <b>{title}</b>
             <span>{body}</span>
           </li>
@@ -174,7 +183,7 @@ export function Chat() {
       </h2>
       <div className="pl-chat">
         {CHAT.map(([q, a]) => (
-          <div key={q} className="pl-chat-pair">
+          <div key={q} className="pl-chat-pair" data-reveal>
             <p className="pl-bubble you">{q}</p>
             <p className="pl-bubble reply">{a}</p>
           </div>

@@ -18,7 +18,7 @@ export function EdgeToy() {
       className="toy"
       style={{ "--c": mode.color, "--fill": `${fill}%` } as CSSProperties}
     >
-      <div className="toy-notch">
+      <div className="toy-notch" key={mode.id}>
         <i />
       </div>
       <p className="toy-note">{mode.note}</p>
