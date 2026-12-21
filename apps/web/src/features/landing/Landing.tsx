@@ -4,8 +4,9 @@ import { CopyButton } from "@/components/CopyButton";
 import { FeaturePreview } from "@/features/showcase/FeaturePreview";
 import { STORY_FEATURES } from "@/features/story/story-features";
 import { DOWNLOAD_URL, REPOSITORY_URL } from "@/lib/links";
+import { BeforeAfter } from "./BeforeAfter";
 import { EdgeToy } from "./EdgeToy";
-import { NotchBuddy } from "./NotchBuddy";
+import { HeroDemo } from "./HeroDemo";
 
 const QUARANTINE_FIX =
   "xattr -dr com.apple.quarantine /Applications/Revera.app";
@@ -19,7 +20,7 @@ const STICKERS: Record<string, { color: string; tilt: string }> = {
   mirror: { color: "#C7B2FF", tilt: "1deg" },
 };
 
-const HEADLINE = ["Your", "notch", "has", "things", "to", "say."];
+const HEADLINE = ["Stop", "ignoring", "your", "notch."];
 
 const STEPS = [
   {
@@ -66,10 +67,10 @@ export function LandingHero() {
         className="pl-logo"
         src="/logo.png"
         alt="Revera"
-        width={112}
-        height={112}
+        width={72}
+        height={72}
       />
-      <h1 aria-label="Your notch has things to say.">
+      <h1 aria-label="Stop ignoring your notch.">
         {HEADLINE.map((word, index) => (
           <span
             key={word}
@@ -81,21 +82,21 @@ export function LandingHero() {
         ))}
       </h1>
       <p className="pl-lede">
-        Revera turns that black bar on your MacBook into music, meetings, files
-        and timers. Hover it and it opens. Move away and it hides.
+        Revera turns the black bar on your MacBook into your music, your next
+        meeting, your timer and your files. Free, and installed in a minute.
       </p>
       <div className="pl-actions">
         <a className="pl-btn" href={DOWNLOAD_URL} download>
-          Download for Mac
+          Download free for Mac
         </a>
-        <a className="pl-btn alt" href={REPOSITORY_URL}>
-          See the code
+        <a className="pl-btn alt" href="#demo">
+          See it in action
         </a>
       </div>
       <p className="pl-fine">
         Free for macOS 15 and later, Apple silicon and Intel.
       </p>
-      <NotchBuddy />
+      <HeroDemo />
     </header>
   );
 }
@@ -200,6 +201,37 @@ export function Chat() {
           Got another one?{" "}
           <a href={`${REPOSITORY_URL}/issues`}>Ask on GitHub</a>.
         </p>
+      </div>
+    </section>
+  );
+}
+
+export function Compare() {
+  return (
+    <section className="pl-section" id="demo" aria-labelledby="compare-title">
+      <h2 id="compare-title" className="pl-title">
+        Same Mac. Way more useful.
+      </h2>
+      <BeforeAfter />
+    </section>
+  );
+}
+
+export function FinalCta() {
+  return (
+    <section className="pl-section" aria-labelledby="final-title">
+      <div className="pl-final">
+        <Image src="/logo.png" alt="" width={120} height={120} />
+        <h2 id="final-title">Your notch is waiting.</h2>
+        <p>Free forever. No account. Nothing leaves your Mac.</p>
+        <a className="pl-btn big" href={DOWNLOAD_URL} download>
+          Download Revera
+        </a>
+        <ul>
+          <li>macOS 15 or later</li>
+          <li>Apple silicon and Intel</li>
+          <li>Open source, GPL v3</li>
+        </ul>
       </div>
     </section>
   );
