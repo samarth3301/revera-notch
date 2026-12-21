@@ -10,6 +10,9 @@ const BUILD_COMMANDS = `git clone ${REPOSITORY_URL}.git
 cd revera-notch
 make install`;
 
+const QUARANTINE_FIX =
+  "xattr -dr com.apple.quarantine /Applications/Revera.app";
+
 export default function Home() {
   return (
     <NotchProvider>
@@ -47,11 +50,13 @@ export default function Home() {
               </span>
             </li>
             <li>
-              <b>Open it the first time.</b>
+              <b>Let macOS open it the first time.</b>
               <span>
-                Revera isn&apos;t from the App Store, so macOS asks first. Open
-                Revera from Applications, choose Done, then go to System
-                Settings, Privacy &amp; Security, and click Open Anyway.
+                Revera isn&apos;t signed with a paid Apple account yet, so macOS
+                blocks it once. Double-click Revera, and when it says it
+                can&apos;t be opened, choose Done. Open System Settings, go to
+                Privacy &amp; Security, scroll to the bottom, and click Open
+                Anyway next to Revera, then Open. You only do this once.
               </span>
             </li>
             <li>
@@ -63,6 +68,20 @@ export default function Home() {
               </span>
             </li>
           </ol>
+
+          <details className="source">
+            <summary>Still says it&apos;s damaged or won&apos;t open?</summary>
+            <p>
+              macOS flags apps downloaded from the web. Clear that flag, then
+              open Revera normally:
+            </p>
+            <div className="code">
+              <pre>
+                <code>{QUARANTINE_FIX}</code>
+              </pre>
+              <CopyButton text={QUARANTINE_FIX} />
+            </div>
+          </details>
 
           <details className="source">
             <summary>Build it from source instead</summary>
