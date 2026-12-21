@@ -5,8 +5,8 @@ const COLUMNS = [
     title: "Revera",
     links: [
       { label: "Download", href: DOWNLOAD_URL },
+      { label: "Changelog", href: "/changelog" },
       { label: "How to install", href: "#install" },
-      { label: "Features", href: "#features" },
     ],
   },
   {

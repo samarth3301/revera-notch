@@ -5,3 +5,5 @@ xcuserdata/
 *.xcuserstate
 .omc/
 .vercel
+apps/web/AGENTS.md
+apps/web/CLAUDE.md
