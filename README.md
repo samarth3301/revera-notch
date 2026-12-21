@@ -1,5 +1,9 @@
 <div align="center">
 
+<img src="docs/images/icon.png" alt="Revera app icon" width="128">
+
+# Revera
+
 <img src="docs/images/hero.png" alt="Revera open under the menu bar, showing the current song, playback controls and calendar" width="100%">
 
 <br><br>
